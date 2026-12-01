@@ -509,7 +509,7 @@
 </head>
 <body>
 
-<audio id="bgMusic" src="zak_storm_intro.mp3" loop preload="auto"></audio>
+<audio id="bgMusic" src="zak_storm_intro.mp3" loop preload="auto" playsinline></audio>
 
 <div class="container">
   <!-- USER / ADMIN BAR -->
@@ -659,11 +659,67 @@
 
 <script>
   const bgMusic = document.getElementById('bgMusic');
-  bgMusic.volume = 0.3;
+  bgMusic.volume = 0.55;
   let isMuted = false;
+  let mp3Ready = false;
+  let mp3Failed = false;
+  let audioCtx = null;
+  let synthInterval = null;
+  let synthStep = 0;
+
+  function ensureAudioContext() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return null;
+    if (!audioCtx) {
+      audioCtx = new AudioContextClass();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playSynthNote() {
+    if (isMuted || mp3Ready) return;
+    const ctxAudio = ensureAudioContext();
+    if (!ctxAudio || ctxAudio.state !== 'running') return;
+
+    const notes = [220, 261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00];
+    const freq = notes[synthStep % notes.length];
+    synthStep++;
+
+    const now = ctxAudio.currentTime;
+    const osc = ctxAudio.createOscillator();
+    const gain = ctxAudio.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.08, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+
+    osc.connect(gain);
+    gain.connect(ctxAudio.destination);
+    osc.start(now);
+    osc.stop(now + 0.25);
+  }
+
+  function startSynthFallback() {
+    if (isMuted || mp3Ready || synthInterval) return;
+    playSynthNote();
+    synthInterval = setInterval(playSynthNote, 260);
+  }
+
+  function stopSynthFallback() {
+    if (synthInterval) {
+      clearInterval(synthInterval);
+      synthInterval = null;
+    }
+  }
 
   function updateMuteButtons() {
-    const label = isMuted ? 'Musik: Aus' : 'Musik: An';
+    const suffix = mp3Failed ? ' (Synth)' : '';
+    const label = (isMuted ? 'Musik: Aus' : 'Musik: An') + suffix;
     ['muteBtn', 'muteBtnGame'].forEach(id => {
       const btn = document.getElementById(id);
       if (btn) {
@@ -675,19 +731,93 @@
 
   function ensureMusicPlaying() {
     if (isMuted) return;
-    bgMusic.play().catch(() => {});
+    ensureAudioContext();
+
+    if (mp3Failed) {
+      startSynthFallback();
+      updateMuteButtons();
+      return;
+    }
+
+    const playPromise = bgMusic.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.then(() => {
+        mp3Ready = true;
+        mp3Failed = false;
+        stopSynthFallback();
+        updateMuteButtons();
+      }).catch(() => {
+        if (bgMusic.error || bgMusic.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+          mp3Failed = true;
+          startSynthFallback();
+          updateMuteButtons();
+        } else if (!synthInterval) {
+          // Kurzzeitiger Synth-Start, falls die MP3 noch lädt oder blockiert wird
+          startSynthFallback();
+        }
+      });
+    }
   }
+
+  bgMusic.addEventListener('error', () => {
+    mp3Ready = false;
+    mp3Failed = true;
+    updateMuteButtons();
+    if (!isMuted) {
+      startSynthFallback();
+    }
+  });
+
+  bgMusic.addEventListener('canplay', () => {
+    mp3Failed = false;
+    updateMuteButtons();
+    if (!isMuted) {
+      const p = bgMusic.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          mp3Ready = true;
+          stopSynthFallback();
+        }).catch(() => {});
+      }
+    }
+  });
 
   function toggleMute() {
     isMuted = !isMuted;
     bgMusic.muted = isMuted;
-    if (!isMuted) {
-      bgMusic.play().catch(() => {});
+    if (isMuted) {
+      bgMusic.pause();
+      stopSynthFallback();
+    } else {
+      ensureMusicPlaying();
     }
     updateMuteButtons();
   }
 
-  document.addEventListener('pointerdown', ensureMusicPlaying, { once: true });
+  // Mehrere Interaktions-Events abdecken (Smartphone/Tablet Touch, Mausklick, Tastatur)
+  ['pointerdown', 'touchstart', 'keydown'].forEach(evtName => {
+    document.addEventListener(evtName, () => {
+      ensureAudioContext();
+      if (!isMuted) {
+        ensureMusicPlaying();
+      }
+    }, { passive: true });
+  });
+
+  // Falls die MP3 nicht innerhalb von 1,5 Sekunden nach einer Interaktion startet, Synth aktivieren
+  ['pointerdown', 'touchstart'].forEach(evtName => {
+    document.addEventListener(evtName, () => {
+      if (isMuted) return;
+      setTimeout(() => {
+        if (!isMuted && !mp3Ready && bgMusic.paused) {
+          mp3Failed = true;
+          startSynthFallback();
+          updateMuteButtons();
+        }
+      }, 1500);
+    }, { passive: true });
+  });
+
   updateMuteButtons();
 
   // DOM-Elemente
