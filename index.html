@@ -103,6 +103,7 @@
       display: flex;
       gap: 10px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .level-badge {
@@ -119,14 +120,14 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 25px;
+      gap: 22px;
       padding: 10px 0;
       width: 100%;
     }
 
     .section-title {
       font-family: var(--font-heading);
-      font-size: 1.3rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: #38bdf8;
       text-transform: uppercase;
@@ -137,9 +138,14 @@
       width: 100%;
     }
 
+    .section-title.medium-title {
+      color: #f59e0b;
+      border-bottom-color: rgba(245, 158, 11, 0.25);
+    }
+
     .level-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
       gap: 15px;
       width: 100%;
     }
@@ -182,22 +188,39 @@
       background: rgba(245, 158, 11, 0.15);
     }
 
+    .level-card.medium-level {
+      border-color: #a855f7;
+      color: #c084fc;
+    }
+
+    .level-card.medium-level:hover {
+      box-shadow: 0 8px 20px rgba(168, 85, 247, 0.35);
+      background: rgba(168, 85, 247, 0.12);
+    }
+
+    .level-card.medium-level.passed {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
     .level-card .check-mark {
       position: absolute;
-      top: 4px;
-      right: 6px;
+      top: 6px;
+      right: 8px;
       font-size: 1rem;
       color: var(--success);
     }
 
     .card-label {
       position: absolute;
-      bottom: 6px;
+      bottom: 8px;
       font-size: 0.65rem;
       font-weight: 600;
       letter-spacing: 0.5px;
-      color: #f59e0b;
+      color: #cbd5e1;
       text-transform: uppercase;
+      text-align: center;
+      padding: 0 4px;
     }
 
     .menu-msg {
@@ -260,7 +283,7 @@
       letter-spacing: 3px;
       z-index: 10;
       text-transform: uppercase;
-      animation: fadeInOut 5s ease-in-out forwards;
+      animation: fadeInOut 4s ease-in-out forwards;
     }
 
     @keyframes fadeInOut {
@@ -280,9 +303,9 @@
     }
 
     .question-box {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 500;
-      line-height: 1.5;
+      line-height: 1.6;
       text-align: center;
     }
 
@@ -320,7 +343,7 @@
     }
 
     input[type="text"], input[type="number"], input[type="password"] {
-      width: 220px;
+      width: 240px;
       padding: 12px 16px;
       font-size: 1.1rem;
       font-weight: 600;
@@ -398,7 +421,7 @@
     .feedback {
       text-align: center;
       font-family: var(--font-heading);
-      font-size: 1.4rem;
+      font-size: 1.3rem;
       font-weight: 800;
       min-height: 36px;
     }
@@ -411,6 +434,11 @@
       font-size: 0.9rem;
       font-weight: 500;
       color: #94a3b8;
+      background: rgba(15, 23, 42, 0.55);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      line-height: 1.5;
     }
 
     /* Modal / Dialog */
@@ -479,35 +507,50 @@
   <div id="menuView" class="menu-container">
     <header>
       <h1>Mathe-Challenge</h1>
-      <p style="color: #94a3b8; margin-top: 5px;">Wähle eine Etappe aus:</p>
+      <p style="color: #94a3b8; margin-top: 5px;">Wähle eine Etappe aus (9. Klasse Gymnasium):</p>
     </header>
 
-    <!-- SET 1: Alle 6 Level von 1 bis Star -->
-    <div class="section-title">Anfang des Pfades - Spielstufen</div>
+    <!-- PFAD 1: Grundlagen & Story-Auftakt -->
+    <div class="section-title">Pfad 1: Anfang der Flucht (Level 1 – 5)</div>
     <div class="level-grid">
+      <div class="level-card star-level" id="cardLvl0" onclick="selectLevel(0)">
+        <span>★</span>
+        <span class="card-label">Vorgeschichte</span>
+        <span class="check-mark" id="checkLvl0"></span>
+      </div>
       <div class="level-card" id="cardLvl1" onclick="selectLevel(1)">
         <span>1</span>
+        <span class="card-label">Pythagoras</span>
         <span class="check-mark" id="checkLvl1"></span>
       </div>
       <div class="level-card" id="cardLvl2" onclick="selectLevel(2)">
         <span>2</span>
+        <span class="card-label">Geraden</span>
         <span class="check-mark" id="checkLvl2"></span>
       </div>
       <div class="level-card" id="cardLvl3" onclick="selectLevel(3)">
         <span>3</span>
+        <span class="card-label">Parabeln</span>
         <span class="check-mark" id="checkLvl3"></span>
       </div>
       <div class="level-card" id="cardLvl4" onclick="selectLevel(4)">
         <span>4</span>
+        <span class="card-label">Wurzeln</span>
         <span class="check-mark" id="checkLvl4"></span>
       </div>
       <div class="level-card" id="cardLvl5" onclick="selectLevel(5)">
         <span>5</span>
+        <span class="card-label">A·B·C = X</span>
         <span class="check-mark" id="checkLvl5"></span>
       </div>
-      <div class="level-card star-level" id="cardLvl6" onclick="selectLevel(6)">
-        <span>★</span>
-        <span class="card-label">Vorgeschichte</span>
+    </div>
+
+    <!-- PFAD 2: Medium Level (Fortsetzung nach der Entführung) -->
+    <div class="section-title medium-title">Pfad 2: Medium Level — Ausbruch aus dem Versteck</div>
+    <div class="level-grid">
+      <div class="level-card medium-level" id="cardLvl6" onclick="selectLevel(6)">
+        <span>6</span>
+        <span class="card-label">Ähnlichkeit</span>
         <span class="check-mark" id="checkLvl6"></span>
       </div>
     </div>
@@ -533,7 +576,7 @@
         Berechne die Höhe des Turms (<span style="color:#3b82f6; font-weight:bold;">a in m</span>), bevor der Stickman herunterspringt!
       </div>
 
-      <!-- Text/Zahl-Eingabe (Level 1, 4 & 5) -->
+      <!-- Text/Zahl-Eingabe (Level 1, 4, 5 & 6) -->
       <div class="input-group" id="lvl1Controls">
         <input type="text" id="answerInput" placeholder="Wert eingeben">
         <button class="btn-submit" id="submitBtn">Überprüfen</button>
@@ -630,8 +673,11 @@
   let currentLevel = 1;
   let currentUser = localStorage.getItem('mathe_username') || '';
   let isAdmin = localStorage.getItem('mathe_is_admin') === 'true';
-  let passedLevels = JSON.parse(localStorage.getItem('mathe_passed_levels')) || { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false };
-  const streaks = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+  let passedLevels = JSON.parse(localStorage.getItem('mathe_passed_levels')) || { 0: false, 1: false, 2: false, 3: false, 4: false, 5: false, 6: false };
+  const streaks = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+
+  // Vorgeschichte (Level 0) Schrittzähler
+  let storyStep = 0;
 
   // Level 1 Daten
   const triples = [
@@ -650,10 +696,15 @@
   let gameState = 'IDLE'; 
   let animProgress = 0;
 
-  // Level 4 Timer
+  // Level 4 Timer (auf 12 Sekunden erhöht)
+  const LEVEL4_MAX_TIME = 12;
   let level4Timer = null;
-  let level4TimeLeft = 4;
+  let level4TimeLeft = LEVEL4_MAX_TIME;
   let laserRotAngle = 0;
+
+  // Level 6 (5 Platten - Ähnliche Dreiecke) Zustand
+  let currentPlateIndex = 0; // 0 bis 4 (5 Platten insgesamt)
+  let stickmanStamina = 100;
 
   function saveProgress() {
     localStorage.setItem('mathe_passed_levels', JSON.stringify(passedLevels));
@@ -723,7 +774,7 @@
   }
 
   function confirmReset() {
-    passedLevels = { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false };
+    passedLevels = { 0: false, 1: false, 2: false, 3: false, 4: false, 5: false, 6: false };
     saveProgress();
     closeModal('resetModal');
     showMenu();
@@ -753,7 +804,7 @@
     menuMsg.textContent = '';
     updateUI();
 
-    for (let i = 1; i <= 6; i++) {
+    for (let i = 0; i <= 6; i++) {
       const checkMark = document.getElementById(`checkLvl${i}`);
       const card = document.getElementById(`cardLvl${i}`);
 
@@ -768,15 +819,9 @@
   }
 
   function selectLevel(lvl) {
-    // Проверка разблокировки: Администратор может заходить везде. 
-    // Обычный игрок может зайти в Уровень 1 всегда, а в остальные — если пройден предыдущий уровень (или если это уровень 6, для которого нужен уровень 5).
     if (!isAdmin) {
-      if (lvl > 1 && !passedLevels[lvl - 1] && lvl !== 6) {
+      if (lvl > 1 && !passedLevels[lvl - 1]) {
         menuMsg.textContent = `Du musst Level ${lvl - 1} zuerst bestehen! (Oder nutze die Admin-Option)`;
-        return;
-      }
-      if (lvl === 6 && !passedLevels[5]) {
-        menuMsg.textContent = 'Schließe zuerst Level 5 ab, um die Vorgeschichte freizuschalten!';
         return;
       }
     }
@@ -785,12 +830,20 @@
     menuView.classList.add('hidden');
     gameView.classList.remove('hidden');
 
+    if (currentLevel === 0) {
+      storyStep = 0;
+    }
+    if (currentLevel === 6) {
+      currentPlateIndex = 0;
+      stickmanStamina = 100;
+    }
+
     if (currentLevel === 4) {
       cutsceneOverlay.classList.remove('hidden');
       setTimeout(() => {
         cutsceneOverlay.classList.add('hidden');
         initRound();
-      }, 5000);
+      }, 4000);
     } else {
       cutsceneOverlay.classList.add('hidden');
       initRound();
@@ -801,13 +854,16 @@
     if (level4Timer) clearInterval(level4Timer);
     gameState = 'IDLE';
     animProgress = 0;
-    levelDisplay.textContent = currentLevel === 6 ? 'Etappe ★' : `Level ${currentLevel}`;
+    levelDisplay.textContent = currentLevel === 0 ? 'Vorgeschichte ★' : (currentLevel === 6 ? `Medium Level 6 (Platte ${currentPlateIndex + 1}/5)` : `Level ${currentLevel}`);
     feedback.textContent = '';
     feedback.className = 'feedback';
     nextBtn.style.display = 'none';
     timerContainer.classList.add('hidden');
 
-    if (currentLevel === 1) {
+    if (currentLevel === 0) {
+      setupStoryStep();
+    }
+    else if (currentLevel === 1) {
       lvl1Controls.classList.remove('hidden');
       choiceControls.classList.add('hidden');
       topicDisplay.textContent = 'Der Satz des Pythagoras';
@@ -851,21 +907,45 @@
     else if (currentLevel === 5) {
       lvl1Controls.classList.remove('hidden');
       choiceControls.classList.add('hidden');
-      topicDisplay.textContent = 'Wahrscheinlichkeiten (Deal mit dem Schmuggler)';
-      answerInput.type = "text";
-      answerInput.placeholder = "Antwort (z.B. +25 % Profit)";
+      topicDisplay.textContent = 'Die Fight-Club-Formel: A · B · C = X';
+      answerInput.type = "number";
 
       setupLevel5Problem();
     }
-    else {
-      lvl1Controls.classList.add('hidden');
+    else if (currentLevel === 6) {
+      lvl1Controls.classList.remove('hidden');
       choiceControls.classList.add('hidden');
-      topicDisplay.textContent = currentLevel === 6 ? 'Vorgeschichte ★' : `Level ${currentLevel}`;
-      questionBox.innerHTML = `Level ${currentLevel} ist in Vorbereitung!`;
-      formulaHint.innerHTML = `Demnächst verfügbar`;
+      topicDisplay.textContent = 'Ähnliche Dreiecke: Die 5 Schwebenden Platten';
+      answerInput.type = "number";
+
+      setupLevel6Problem();
     }
 
     drawScene();
+  }
+
+  // --- VORGESCHICHTE (LEVEL 0) ---
+  function setupStoryStep() {
+    lvl1Controls.classList.add('hidden');
+    choiceControls.classList.add('hidden');
+    topicDisplay.textContent = 'Die Flucht beginnt...';
+
+    const stories = [
+      {
+        text: '<b>Kapitel 1:</b> Der Stickman wurde zu Unrecht im hohen Wachturm eingesperrt. Nur mit seinen Mathe-Skills kann er über Dächer, Seile und Brücken entkommen.',
+        hint: 'Klicke auf "Weiter", um die Vorgeschichte fortzusetzen.'
+      },
+      {
+        text: '<b>Kapitel 2:</b> In der Unterwelt wartet ein zwielichtiger Schmuggler („der Bro“). Er verspricht einen Deal – doch hinter der Formel <b>A · B · C = X</b> lauert eine Falle...',
+        hint: 'Besiege Level 1 bis 5, um den Verrat zu überleben und Pfad 2 (Level 6) freizuschalten!'
+      }
+    ];
+
+    const currentStory = stories[storyStep];
+    questionBox.innerHTML = currentStory.text;
+    formulaHint.innerHTML = currentStory.hint;
+    nextBtn.style.display = 'inline-block';
+    nextBtn.textContent = storyStep < stories.length - 1 ? 'Weiter ➔' : 'Ab zu Level 1 ➔';
   }
 
   // --- LEVEL 2 GENERATOR ---
@@ -933,7 +1013,7 @@
     }
   }
 
-  // --- LEVEL 4 GENERATOR ---
+  // --- LEVEL 4 GENERATOR (12 Sekunden Zeit + klassischer Stickman) ---
   function setupLevel4Problem() {
     const mult = Math.random() > 0.5 ? 2 : 1;
     const shiftList = [-3, -2, -1, 1, 2, 3];
@@ -949,23 +1029,23 @@
     else funcStr += "√x ";
     funcStr += (shift >= 0 ? `+ ${shift}` : `- ${Math.abs(shift)}`);
 
-    questionBox.innerHTML = `Die gegebene Funktion ist <span style="color:#ef4444; font-weight:bold;">${funcStr}</span>.<br>Berechne die Laser-Höhe <span style="color:#f59e0b; font-weight:bold;">y = f(${targetX})</span>, damit der Stickman springen kann!`;
-    formulaHint.innerHTML = `Setze x = ${targetX} in die Wurzelfunktion ein! Zeit: 4 Sekunden!`;
+    questionBox.innerHTML = `Die gegebene Wurzelfunktion ist <span style="color:#ef4444; font-weight:bold;">${funcStr}</span>.<br>Berechne die Laser-Höhe <span style="color:#f59e0b; font-weight:bold;">y = f(${targetX})</span>, damit der Stickman rechtzeitig springt!`;
+    formulaHint.innerHTML = `Setze x = ${targetX} ein: f(${targetX}) = ${mult === 2 ? '2·' : ''}√${targetX} ${shift >= 0 ? '+ ' + shift : '- ' + Math.abs(shift)} &nbsp;|&nbsp; Zeit: ${LEVEL4_MAX_TIME} Sekunden!`;
 
-    answerInput.placeholder = `Höhe y bei x=${targetX}`;
+    answerInput.placeholder = `Höhe y bei x = ${targetX}`;
     answerInput.value = '';
     answerInput.disabled = false;
     submitBtn.style.display = 'inline-block';
     answerInput.focus();
 
-    level4TimeLeft = 4;
+    level4TimeLeft = LEVEL4_MAX_TIME;
     timerBar.style.width = '100%';
     const startTime = Date.now();
 
     level4Timer = setInterval(() => {
       const elapsed = (Date.now() - startTime) / 1000;
-      level4TimeLeft = Math.max(0, 4 - elapsed);
-      timerBar.style.width = `${(level4TimeLeft / 4) * 100}%`;
+      level4TimeLeft = Math.max(0, LEVEL4_MAX_TIME - elapsed);
+      timerBar.style.width = `${(level4TimeLeft / LEVEL4_MAX_TIME) * 100}%`;
 
       if (level4TimeLeft <= 0) {
         clearInterval(level4Timer);
@@ -981,14 +1061,92 @@
     }, 50);
   }
 
-  // --- LEVEL 5 GENERATOR ---
+  // --- LEVEL 5 GENERATOR: FIGHT CLUB FORMEL (A * B * C = X) FÜR 9. KLASSE GYMNASIUM ---
   function setupLevel5Problem() {
-    questionBox.innerHTML = `Ein dubioser Schmuggler bietet ein Spiel an: "In einem Tresor sind 100€, im anderen 200€. Tauschst du, hast du zu 50% 50€ (Hälfte) oder zu 50% 200€ (Doppeltes)."<br><b style="color:#f59e0b;">Warum lohnt sich der Tausch rechnerisch? Gib den erwarteten Ertrag an!</b>`;
-    formulaHint.innerHTML = `Gültige Antworten: "125 Punkten", "+25 % Profit", oder "+1.25 mal Profit"`;
+    const scenarios = [
+      {
+        type: 'find_X',
+        A: 200000,
+        B_percent: 4, // 4% = 0.04
+        C: 1500,
+        X: 12000000, // 12 Mio €
+        recallCost: 18000000,
+        prompt: `<b>Der Deal des Schmugglers (Fight-Club-Formel):</b><br>Ein Konzern prüft einen geheimen Rückruf mit <span style="color:#38bdf8; font-weight:bold;">A · B · C = X</span>:<br>• <b>A = 200.000</b> Fahrzeuge im Umlauf<br>• <b>B = 4 %</b> Ausfallwahrscheinlichkeit (als Dezimalzahl 0,04)<br>• <b>C = 1.500 €</b> durchschnittliche Schadenssumme pro Fall<br><span style="color:#f59e0b; font-weight:bold;">Berechne die erwarteten Gesamtkosten X (in Mio. €)!</span>`,
+        placeholder: 'X in Mio. € (z.B. 12)',
+        answer: 12,
+        unit: 'Mio. €',
+        explanation: 'A · B · C = X: 200.000 · 0,04 · 1.500 € = 12.000.000 € (12 Mio. €).'
+      },
+      {
+        type: 'find_B',
+        A: 150000,
+        B_percent: 5, // gesucht: 5%
+        C: 2000,
+        X: 15000000, // 15 Mio €
+        prompt: `<b>Aufgabe 2 – Gleichung nach B umstellen (9. Klasse):</b><br>Die Rückrufkosten liegen bei maximal <b>X = 15.000.000 €</b> (15 Mio. €).<br>Es sind <b>A = 150.000</b> Geräte betroffen und jeder Fall kostet <b>C = 2.000 €</b>.<br><span style="color:#f59e0b; font-weight:bold;">Ab welcher Ausfallrate B (in %) erreicht X genau 15 Mio. €?</span>`,
+        placeholder: 'Ausfallrate B in %',
+        answer: 5,
+        unit: '%',
+        explanation: 'B = X / (A · C) = 15.000.000 / (150.000 · 2.000) = 15.000.000 / 300.000.000 = 0,05 = 5 %.'
+      },
+      {
+        type: 'find_C',
+        A: 250000,
+        B_percent: 2, // 0.02
+        C: 1800, // gesucht: 1800 €
+        X: 9000000, // 9 Mio €
+        prompt: `<b>Bonus-Prüfung – Gleichung nach C umstellen:</b><br>Bei <b>A = 250.000</b> Fahrzeugen und einer Fehlerquote von <b>B = 2 %</b> (0,02) entstehen Gesamtkosten von <b>X = 9.000.000 €</b>.<br><span style="color:#f59e0b; font-weight:bold;">Wie hoch sind die Kosten C (in €) pro Einzelfall?</span>`,
+        placeholder: 'Kosten C in €',
+        answer: 1800,
+        unit: '€',
+        explanation: 'C = X / (A · B) = 9.000.000 / (250.000 · 0,02) = 9.000.000 / 5.000 = 1.800 €.'
+      }
+    ];
 
+    const prob = scenarios[streaks[5] % scenarios.length];
+    currentProblem = prob;
+
+    questionBox.innerHTML = prob.prompt;
+    formulaHint.innerHTML = `<b>Erklärung der Formel A · B · C = X:</b> <b>A</b> = Gesamtanzahl · <b>B</b> = Ausfallwahrscheinlichkeit (Prozent als Dezimalzahl) · <b>C</b> = Kosten pro Fall = <b>X</b> (Gesamtschaden). Liegt X unter den Rückrufkosten, wird kein Rückruf gestartet!`;
+
+    answerInput.placeholder = prob.placeholder;
     answerInput.value = '';
     answerInput.disabled = false;
     submitBtn.style.display = 'inline-block';
+    answerInput.focus();
+  }
+
+  // --- LEVEL 6 GENERATOR: ÄHNLICHE DREIECKE (5 PLATTEN, HAUPTSEITE & MITTELSEITE) ---
+  function setupLevel6Problem() {
+    // 5 Platten (Sprungdistanzen b' zwischen 5 und 10 Metern)
+    // Kleines Referenzdreieck (a, b = Mittelseite, c = Hauptseite) ~ Großes Sprungdreieck (a', b' = gesuchte Sprungweite, c' = gegebene Hauptseite)
+    const plateTasks = [
+      { a: 3, b: 4, c: 5, k: 1.5, alpha: 37, beta: 53 },     // b' = 6 m, c' = 7.5 m
+      { a: 2, b: 3, c: 4, k: 2.5, alpha: 29, beta: 47 },     // b' = 7.5 m, c' = 10 m
+      { a: 3, b: 5, c: 6, k: 1.8, alpha: 30, beta: 56 },     // b' = 9 m, c' = 10.8 m
+      { a: 2, b: 4, c: 5, k: 2.0, alpha: 24, beta: 53 },     // b' = 8 m, c' = 10 m
+      { a: 3, b: 4, c: 6, k: 2.5, alpha: 30, beta: 41 }      // b' = 10 m, c' = 15 m
+    ];
+
+    const t = plateTasks[currentPlateIndex % plateTasks.length];
+    const cPrime = +(t.c * t.k).toFixed(2);
+    const bPrime = +(t.b * t.k).toFixed(2); // Gesuchte Mittelseite (5 bis 10 Meter)
+
+    currentProblem = {
+      ...t,
+      cPrime,
+      bPrime
+    };
+
+    questionBox.innerHTML = `<b>Platte ${currentPlateIndex + 1} von 5 (Energie: ${stickmanStamina}%):</b> Der Schmuggler hat dich eingesperrt! Beide Dreiecke haben die gleichen Winkel (<b>α = ${t.alpha}°</b>, <b>β = ${t.beta}°</b>) und sind daher <b>ähnlich (WW-Satz)</b>.<br>Kleines Dreieck: Mittelseite <b>b = ${formatNumber(t.b)} m</b>, Hauptseite <b>c = ${formatNumber(t.c)} m</b>.<br>Großes Sprung-Dreieck: Hauptseite <span style="color:#38bdf8; font-weight:bold;">c' = ${formatNumber(cPrime)} m</span>. <span style="color:#f59e0b; font-weight:bold;">Berechne die gesuchte Mittelseite b' (in m) für den Sprung!</span>`;
+
+    formulaHint.innerHTML = `<b>Ähnlichkeitssatz (WW):</b> Gleiche Winkel ⇒ konstantes Seitenverhältnis! &nbsp;|&nbsp; Streckungsfaktor <b>k = c' / c</b> &nbsp;|&nbsp; Gesuchte Mittelseite <b>b' = b · k</b>`;
+
+    answerInput.placeholder = `Mittelseite b' in m (5–10 m)`;
+    answerInput.value = '';
+    answerInput.disabled = false;
+    submitBtn.style.display = 'inline-block';
+    answerInput.focus();
   }
 
   function toCanvasX(xMath) { return (xMath + 10) * (canvas.width / 20); }
@@ -1041,6 +1199,46 @@
   function drawScene() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+    // --- VORGESCHICHTE (LEVEL 0) ---
+    if (currentLevel === 0) {
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0, '#020617');
+      grad.addColorStop(1, '#1e293b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath(); ctx.arc(680, 70, 30, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(0, 340, canvas.width, 110);
+
+      if (storyStep === 0) {
+        // Turm & Stickman bereit zum Ausbruch
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(140, 150, 90, 190);
+        drawStickman(185, 113, 'IDLE', '#f8fafc');
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = '700 18px Outfit, sans-serif';
+        ctx.fillText('KAPITEL 1: DER AUSBRUCH AUS DEM TURM', 280, 190);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '500 14px Inter, sans-serif';
+        ctx.fillText('Nur mit Geometrie und Algebra entkommt er den Wachen.', 280, 220);
+      } else {
+        // Schmuggler & Stickman in der Gasse
+        drawStickman(250, 303, 'IDLE', '#f8fafc');
+        drawSmuggler(540, 290);
+        ctx.fillStyle = '#f59e0b';
+        ctx.font = '700 18px Outfit, sans-serif';
+        ctx.fillText('KAPITEL 2: DIE FALLE DES SCHMUGGLERS', 220, 160);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '500 14px Inter, sans-serif';
+        ctx.fillText('In Level 5 lockt er dich mit A · B · C = X – und entführt dich in Level 6!', 185, 190);
+      }
+      return;
+    }
+
+    // --- LEVEL 2 ---
     if (currentLevel === 2) {
       ctx.fillStyle = '#0f172a';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -1075,10 +1273,11 @@
           smY = (py1 + (py2 - py1) * 0.5 - 25) + fallT * fallT * 200;
         }
       }
-      drawStickman(smX, smY, gameState);
+      drawStickman(smX, smY, gameState, '#f8fafc');
       return;
     }
 
+    // --- LEVEL 3 ---
     if (currentLevel === 3) {
       const skyGradient = ctx.createLinearGradient(0, 0, 0, 300);
       skyGradient.addColorStop(0, '#38bdf8');
@@ -1141,10 +1340,11 @@
         }
       }
 
-      drawStickman(smX, smY, gameState);
+      drawStickman(smX, smY, gameState, '#0f172a');
       return;
     }
 
+    // --- LEVEL 4 (Klassischer Stickman aus Level 1–3, kein weißer Buff-Stickman) ---
     if (currentLevel === 4) {
       const nightGradient = ctx.createLinearGradient(0, 0, 0, 320);
       nightGradient.addColorStop(0, '#020617');
@@ -1200,19 +1400,20 @@
 
       drawPointLabel(laserX, laserY, `P(${targetX} | ?)`);
 
-      let smX = 120, smY = groundY - 45;
+      let smX = 120, smY = groundY - 37;
       if (gameState === 'ANIMATING_WIN') {
         smX = 120 + animProgress * 300;
-        smY = (groundY - 45) - Math.sin(animProgress * Math.PI) * 90;
+        smY = (groundY - 37) - Math.sin(animProgress * Math.PI) * 90;
       } else if (gameState === 'ANIMATING_FAIL') {
         smX = 120 + animProgress * 150;
-        if (animProgress > 0.4) smY = (groundY - 45) + (animProgress - 0.4) * 80;
+        if (animProgress > 0.4) smY = (groundY - 37) + (animProgress - 0.4) * 80;
       }
 
-      drawBuffStickman(smX, smY, gameState);
+      drawStickman(smX, smY, gameState, '#38bdf8');
       return;
     }
 
+    // --- LEVEL 5 (Fight Club Formel A * B * C = X + klassischer Stickman) ---
     if (currentLevel === 5) {
       const alleyGrad = ctx.createLinearGradient(0, 0, 0, 450);
       alleyGrad.addColorStop(0, '#020617');
@@ -1221,34 +1422,184 @@
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.fillStyle = '#fef08a';
-      ctx.beginPath(); ctx.arc(400, 50, 40, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(400, 50, 35, 0, Math.PI * 2); ctx.fill();
 
       ctx.fillStyle = '#334155';
       ctx.fillRect(0, 320, canvas.width, 130);
 
-      ctx.fillStyle = '#475569';
-      ctx.fillRect(250, 240, 70, 80);
-      ctx.fillRect(480, 240, 70, 80);
+      // Aktenkoffer / Terminal mit der Formel A * B * C = X
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.fillRect(260, 195, 260, 95);
+      ctx.strokeRect(260, 195, 260, 95);
 
-      ctx.fillStyle = '#94a3b8';
-      ctx.beginPath(); ctx.arc(285, 280, 15, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(515, 280, 15, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '800 22px Outfit, sans-serif';
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText('A · B · C = X', 325, 232);
 
-      ctx.font = '700 14px Inter, sans-serif';
-      ctx.fillStyle = '#22c55e';
-      ctx.fillText("100€ / 50€", 248, 230);
-      ctx.fillText("200€", 495, 230);
-
-      drawSmuggler(580, 275);
-      drawBuffStickman(200, 275, gameState);
-
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-      ctx.fillRect(430, 140, 220, 50);
       ctx.font = '600 13px Inter, sans-serif';
-      ctx.fillStyle = '#0f172a';
-      ctx.fillText('"Lass uns spielen!"', 445, 160);
-      ctx.fillText('Tauschst du oder gehst du?', 445, 178);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText(`A = ${currentProblem.A.toLocaleString('de-DE')}`, 275, 258);
+      ctx.fillText(`B = ${currentProblem.B_percent}%  |  C = ${currentProblem.C}€`, 275, 278);
 
+      let smX = 190, smY = 283;
+      if (gameState === 'ANIMATING_WIN') {
+        smY -= Math.abs(Math.sin(animProgress * Math.PI * 4)) * 18;
+      } else if (gameState === 'ANIMATING_FAIL') {
+        smX -= animProgress * 40;
+      }
+
+      drawSmuggler(595, 270);
+      drawStickman(smX, smY, gameState, '#38bdf8');
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.fillRect(460, 110, 260, 54);
+      ctx.font = '700 13px Inter, sans-serif';
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText('"Rechne A · B · C = X aus,', 472, 132);
+      ctx.fillText('sonst gehörst du mir, Bro!"', 472, 150);
+
+      return;
+    }
+
+    // --- LEVEL 6: ÄHNLICHE DREIECKE (5 SCHWEBENDE PLATTEN 5–10 METER) ---
+    if (currentLevel === 6) {
+      const caveGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      caveGrad.addColorStop(0, '#090d16');
+      caveGrad.addColorStop(1, '#1e1b4b');
+      ctx.fillStyle = caveGrad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Energie-Anzeige (Stamina) oben links
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.fillRect(20, 18, 220, 34);
+      ctx.strokeStyle = '#a855f7';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(20, 18, 220, 34);
+
+      ctx.fillStyle = stickmanStamina > 30 ? '#22c55e' : '#ef4444';
+      ctx.fillRect(26, 24, Math.max(0, (stickmanStamina / 100) * 140), 22);
+      ctx.fillStyle = '#fff';
+      ctx.font = '700 12px Inter, sans-serif';
+      ctx.fillText(`Energie: ${stickmanStamina}%`, 172, 39);
+
+      // Referenz-Dreieck (kleines ähnliches Dreieck oben rechts als Bauplan-Hologramm)
+      ctx.save();
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(540, 18, 240, 125);
+      ctx.strokeRect(540, 18, 240, 125);
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '700 12px Inter, sans-serif';
+      ctx.fillText('Referenz-Dreieck (ähnlich)', 555, 36);
+
+      // Kleines Dreieck zeichnen
+      const rx1 = 570, ry1 = 120;
+      const rx2 = 660, ry2 = 120;
+      const rx3 = 635, ry3 = 65;
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(rx1, ry1); ctx.lineTo(rx2, ry2); ctx.lineTo(rx3, ry3); ctx.closePath();
+      ctx.stroke();
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '600 11px Inter, sans-serif';
+      ctx.fillText(`b = ${formatNumber(currentProblem.b)}m (Mitte)`, 575, 134);
+      ctx.fillText(`c = ${formatNumber(currentProblem.c)}m (Haupt)`, 550, 86);
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillText(`α=${currentProblem.alpha}°`, 672, 95);
+      ctx.fillText(`β=${currentProblem.beta}°`, 672, 112);
+      ctx.restore();
+
+      // 5 Schwebende Platten über dem Abgrund
+      const platePositions = [
+        { x: 60,  y: 350, w: 90 },
+        { x: 205, y: 335, w: 90 },
+        { x: 355, y: 350, w: 90 },
+        { x: 505, y: 330, w: 90 },
+        { x: 655, y: 345, w: 95 }
+      ];
+
+      // Gefahren-Lava / Abgrund unten
+      const lavaGrad = ctx.createLinearGradient(0, 415, 0, 450);
+      lavaGrad.addColorStop(0, 'rgba(239, 68, 68, 0.25)');
+      lavaGrad.addColorStop(1, 'rgba(220, 38, 38, 0.85)');
+      ctx.fillStyle = lavaGrad;
+      ctx.fillRect(0, 415, canvas.width, 35);
+
+      platePositions.forEach((p, idx) => {
+        ctx.fillStyle = idx <= currentPlateIndex ? '#7c3aed' : '#475569';
+        ctx.strokeStyle = idx === currentPlateIndex ? '#f59e0b' : '#94a3b8';
+        ctx.lineWidth = 2;
+        ctx.fillRect(p.x, p.y, p.w, 16);
+        ctx.strokeRect(p.x, p.y, p.w, 16);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '700 11px Inter, sans-serif';
+        ctx.fillText(`Platte ${idx + 1}`, p.x + 22, p.y + 30);
+      });
+
+      // Großes ähnliches Dreieck zwischen aktueller Platte und Ziel-Platte (oder Ausgang)
+      const startP = platePositions[currentPlateIndex];
+      const endP = currentPlateIndex < 4
+        ? platePositions[currentPlateIndex + 1]
+        : { x: 760, y: 315, w: 40 };
+
+      if (currentPlateIndex === 4) {
+        // Ausgangstür rechts
+        ctx.fillStyle = '#22c55e';
+        ctx.fillRect(755, 265, 35, 65);
+        ctx.fillStyle = '#fff';
+        ctx.font = '700 10px Inter, sans-serif';
+        ctx.fillText('EXIT', 761, 260);
+      }
+
+      const xA = startP.x + startP.w - 10;
+      const yA = startP.y;
+      const xB = endP.x + 10;
+      const yB = endP.y;
+      const xC = (xA + xB) / 2 - 15;
+      const yC = Math.min(yA, yB) - 95;
+
+      ctx.save();
+      ctx.setLineDash([6, 5]);
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(xA, yA);
+      ctx.lineTo(xB, yB); // Gesuchte Mittelseite b' (Sprungdistanz)
+      ctx.lineTo(xC, yC);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.font = '700 12px Inter, sans-serif';
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText(`Hauptseite c' = ${formatNumber(currentProblem.cPrime)}m`, xC - 75, yC - 8);
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillText(`Mittelseite b' = ? m`, (xA + xB) / 2 - 48, Math.max(yA, yB) + 22);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText(`α=${currentProblem.alpha}°`, xA + 8, yA - 8);
+
+      // Stickman Position & Sprung-Animation
+      let smX = startP.x + startP.w / 2;
+      let smY = startP.y - 37;
+
+      if (gameState === 'ANIMATING_WIN') {
+        const targetX = endP.x + endP.w / 2;
+        const targetY = endP.y - 37;
+        smX = smX + (targetX - smX) * animProgress;
+        smY = smY + (targetY - smY) * animProgress - Math.sin(animProgress * Math.PI) * 75;
+      } else if (gameState === 'ANIMATING_FAIL') {
+        smX = smX + 45 * animProgress;
+        smY = smY + animProgress * animProgress * 140;
+      }
+
+      drawStickman(smX, smY, gameState, '#38bdf8');
       return;
     }
 
@@ -1332,7 +1683,7 @@
       }
     }
 
-    drawStickman(stickmanX, stickmanY, gameState);
+    drawStickman(stickmanX, stickmanY, gameState, '#0f172a');
   }
 
   function drawCloud(x, y, radius) {
@@ -1344,11 +1695,12 @@
     ctx.fill();
   }
 
-  function drawStickman(x, y, state) {
+  function drawStickman(x, y, state, customColor) {
     ctx.save();
-    ctx.strokeStyle = (currentLevel === 2) ? '#f8fafc' : '#0f172a';
+    const color = customColor || ((currentLevel === 2) ? '#f8fafc' : '#0f172a');
+    ctx.strokeStyle = color;
     ctx.lineWidth = 3.5;
-    ctx.fillStyle = (currentLevel === 2) ? '#f8fafc' : '#0f172a';
+    ctx.fillStyle = color;
 
     ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.moveTo(x, y + 8); ctx.lineTo(x, y + 24); ctx.stroke();
@@ -1369,48 +1721,6 @@
       ctx.moveTo(x, y + 12); ctx.lineTo(x + 8, y + 20);
       ctx.moveTo(x, y + 24); ctx.lineTo(x - 6, y + 36);
       ctx.moveTo(x, y + 24); ctx.lineTo(x + 6, y + 36);
-    }
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function drawBuffStickman(x, y, state) {
-    ctx.save();
-    ctx.strokeStyle = '#f8fafc';
-    ctx.fillStyle = '#f8fafc';
-    ctx.lineWidth = 3;
-
-    ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2); ctx.fill();
-
-    ctx.fillStyle = '#0f172a';
-    ctx.beginPath(); ctx.arc(x - 4, y - 2, 2, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(x + 4, y - 2, 2, 0, Math.PI * 2); ctx.fill();
-
-    ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(x - 5, y - 8); ctx.lineTo(x - 3, y + 5); ctx.stroke();
-
-    ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(x - 14, y + 14); ctx.lineTo(x + 14, y + 14); ctx.lineTo(x, y + 34);
-    ctx.closePath(); ctx.stroke();
-
-    ctx.lineWidth = 4.5;
-    ctx.beginPath();
-    if (state === 'ANIMATING_WIN') {
-      ctx.moveTo(x - 12, y + 14); ctx.lineTo(x - 22, y - 2);
-      ctx.moveTo(x + 12, y + 14); ctx.lineTo(x + 22, y - 2);
-      ctx.moveTo(x - 4, y + 34); ctx.lineTo(x - 14, y + 50);
-      ctx.moveTo(x + 4, y + 34); ctx.lineTo(x + 14, y + 50);
-    } else if (state === 'ANIMATING_FAIL') {
-      ctx.moveTo(x - 12, y + 14); ctx.lineTo(x - 22, y + 26);
-      ctx.moveTo(x + 12, y + 14); ctx.lineTo(x + 22, y + 26);
-      ctx.moveTo(x - 4, y + 34); ctx.lineTo(x - 10, y + 52);
-      ctx.moveTo(x + 4, y + 34); ctx.lineTo(x + 10, y + 52);
-    } else {
-      ctx.moveTo(x - 12, y + 14); ctx.lineTo(x - 24, y + 26);
-      ctx.moveTo(x + 12, y + 14); ctx.lineTo(x + 24, y + 26);
-      ctx.moveTo(x - 4, y + 34); ctx.lineTo(x - 10, y + 52);
-      ctx.moveTo(x + 4, y + 34); ctx.lineTo(x + 10, y + 52);
     }
     ctx.stroke();
     ctx.restore();
@@ -1525,30 +1835,61 @@
       }
     }
     else if (currentLevel === 5) {
-      const isValid = rawVal.includes('125 punkten') || 
-                      rawVal.includes('+25 % profit') || 
-                      rawVal.includes('+25% profit') ||
-                      rawVal.includes('+1.25 mal profit') ||
-                      rawVal.includes('1.25 mal profit') ||
-                      rawVal === '125' || rawVal === '125%125';
-
+      const userVal = parseFloat(rawVal.replace(',', '.'));
+      if (isNaN(userVal)) {
+        feedback.textContent = 'Bitte eine Zahl eingeben!';
+        feedback.className = 'feedback wrong';
+        return;
+      }
       answerInput.disabled = true;
 
-      if (isValid) {
+      const isCorrect = Math.abs(userVal - currentProblem.answer) < 0.05 ||
+                        (currentProblem.type === 'find_X' && Math.abs(userVal - 12000000) < 1);
+
+      if (isCorrect) {
         streaks[5]++;
         if (streaks[5] >= 2) {
           passedLevels[5] = true;
           saveProgress();
-          feedback.innerHTML = `Gewonnen! 🎉 E(X) = 0.5 · 50€ + 0.5 · 200€ = 125€ (25% Gewinn!)`;
+          feedback.innerHTML = `Level 5 geschafft! 🎉 ${currentProblem.explanation} — Doch der Bro entführt dich in Level 6!`;
         } else {
-          feedback.innerHTML = `Richtig! E(X) = 0.5·50 + 0.5·200 = 125! 1/2 geschafft!`;
+          feedback.innerHTML = `Richtig! (1/2) ${currentProblem.explanation}`;
         }
         feedback.className = 'feedback correct';
         gameState = 'ANIMATING_WIN';
         animateSuccess();
       } else {
         streaks[5] = 0;
-        feedback.textContent = 'Falsch! Erwartungswert E(X) = 0.5·50€ + 0.5·200€ = 125€!';
+        feedback.innerHTML = `Falsch! Lösung: <b>${currentProblem.answer} ${currentProblem.unit}</b> (${currentProblem.explanation})`;
+        feedback.className = 'feedback wrong';
+        gameState = 'ANIMATING_FAIL';
+        animateFailure();
+      }
+    }
+    else if (currentLevel === 6) {
+      const userVal = parseFloat(rawVal.replace(',', '.'));
+      if (isNaN(userVal)) {
+        feedback.textContent = 'Bitte eine Zahl in Metern eingeben!';
+        feedback.className = 'feedback wrong';
+        return;
+      }
+      answerInput.disabled = true;
+
+      if (Math.abs(userVal - currentProblem.bPrime) < 0.06) {
+        stickmanStamina = Math.max(10, stickmanStamina - 18);
+        if (currentPlateIndex >= 4) {
+          passedLevels[6] = true;
+          saveProgress();
+          feedback.innerHTML = `AUSBRUCH GESCHAFFT! 🎉 Alle 5 Platten überwunden (b' = ${formatNumber(currentProblem.bPrime)} m)!`;
+        } else {
+          feedback.innerHTML = `Perfekter Sprung! k = ${formatNumber(currentProblem.k)} ⇒ b' = ${formatNumber(currentProblem.bPrime)} m (${currentPlateIndex + 1}/5 Platten)!`;
+        }
+        feedback.className = 'feedback correct';
+        gameState = 'ANIMATING_WIN';
+        animateSuccess();
+      } else {
+        stickmanStamina = Math.max(0, stickmanStamina - 25);
+        feedback.innerHTML = `Daneben gesprungen! k = ${formatNumber(currentProblem.cPrime)} / ${formatNumber(currentProblem.c)} = ${formatNumber(currentProblem.k)} ⇒ b' = ${formatNumber(currentProblem.b)} · ${formatNumber(currentProblem.k)} = ${formatNumber(currentProblem.bPrime)} m!`;
         feedback.className = 'feedback wrong';
         gameState = 'ANIMATING_FAIL';
         animateFailure();
@@ -1565,10 +1906,14 @@
       if (animProgress < 1.0) {
         requestAnimationFrame(step);
       } else {
-        if (currentLevel === 1 || currentLevel === 4 || currentLevel === 5) submitBtn.style.display = 'none';
+        if (currentLevel === 1 || currentLevel === 4 || currentLevel === 5 || currentLevel === 6) {
+          submitBtn.style.display = 'none';
+        }
         nextBtn.style.display = 'inline-block';
-        
-        if (passedLevels[currentLevel]) {
+
+        if (currentLevel === 6 && !passedLevels[6]) {
+          nextBtn.textContent = 'Nächste Platte ➔';
+        } else if (passedLevels[currentLevel]) {
           nextBtn.textContent = 'Zum Menü ➔';
         } else {
           nextBtn.textContent = 'Nächste Aufgabe ➔';
@@ -1587,7 +1932,9 @@
       if (animProgress < 1) {
         requestAnimationFrame(step);
       } else {
-        if (currentLevel === 1 || currentLevel === 4 || currentLevel === 5) submitBtn.style.display = 'none';
+        if (currentLevel === 1 || currentLevel === 4 || currentLevel === 5 || currentLevel === 6) {
+          submitBtn.style.display = 'none';
+        }
         nextBtn.style.display = 'inline-block';
         nextBtn.textContent = 'Erneut versuchen ↺';
       }
@@ -1601,6 +1948,35 @@
   });
 
   nextBtn.addEventListener('click', () => {
+    if (currentLevel === 0) {
+      if (storyStep < 1) {
+        storyStep++;
+        setupStoryStep();
+        drawScene();
+      } else {
+        passedLevels[0] = true;
+        saveProgress();
+        selectLevel(1);
+      }
+      return;
+    }
+
+    if (currentLevel === 6) {
+      if (passedLevels[6]) {
+        showMenu();
+      } else if (gameState === 'ANIMATING_WIN') {
+        currentPlateIndex++;
+        initRound();
+      } else {
+        if (stickmanStamina <= 0) {
+          currentPlateIndex = 0;
+          stickmanStamina = 100;
+        }
+        initRound();
+      }
+      return;
+    }
+
     if (passedLevels[currentLevel]) {
       showMenu();
     } else {
