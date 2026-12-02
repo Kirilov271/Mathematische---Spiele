@@ -18,6 +18,7 @@
       --text-main: #f8fafc;
       --success: #22c55e;
       --danger: #ef4444;
+      --dream-red: #f43f5e;
 
       --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-heading: 'Outfit', 'Inter', sans-serif;
@@ -45,7 +46,7 @@
 
     .container {
       width: 100%;
-      max-width: 950px;
+      max-width: 960px;
       background: var(--panel-bg);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -165,6 +166,11 @@
       border-bottom-color: rgba(245, 158, 11, 0.25);
     }
 
+    .section-title.dream-title {
+      color: #f43f5e;
+      border-bottom-color: rgba(244, 63, 94, 0.35);
+    }
+
     .level-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
@@ -208,6 +214,18 @@
     .level-card.star-level:hover {
       box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
       background: rgba(245, 158, 11, 0.15);
+    }
+
+    /* Rotes Traum-Level statt Albtraum */
+    .level-card.dream-level {
+      border-color: #f43f5e;
+      color: #fb7185;
+      background: rgba(69, 10, 26, 0.72);
+    }
+
+    .level-card.dream-level:hover {
+      box-shadow: 0 8px 24px rgba(244, 63, 94, 0.48);
+      background: rgba(244, 63, 94, 0.22);
     }
 
     .level-card.medium-level {
@@ -278,6 +296,15 @@
       border-radius: 14px;
       overflow: hidden;
       border: 2px solid rgba(255, 255, 255, 0.15);
+      margin: 0 auto;
+      transition: all 0.25s ease;
+    }
+
+    .canvas-container.dream-screen {
+      max-width: 520px;
+      aspect-ratio: 1 / 1;
+      border-color: rgba(244, 63, 94, 0.75);
+      box-shadow: 0 12px 32px rgba(244, 63, 94, 0.28);
     }
 
     canvas {
@@ -318,7 +345,7 @@
       display: flex;
       flex-direction: column;
       gap: 15px;
-      background: rgba(15, 23, 42, 0.4);
+      background: rgba(15, 23, 42, 0.45);
       padding: 20px;
       border-radius: 14px;
     }
@@ -335,6 +362,140 @@
       gap: 10px;
       justify-content: center;
       align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Rote Traum-Kästen & 2-Felder + Auto-Steuerung */
+    .dream-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .dream-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .dream-box {
+      background: rgba(69, 10, 26, 0.42);
+      border: 2px solid rgba(244, 63, 94, 0.72);
+      box-shadow: 0 6px 20px rgba(244, 63, 94, 0.16);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+
+    .dream-box:focus-within {
+      border-color: #fb7185;
+      box-shadow: 0 8px 24px rgba(244, 63, 94, 0.34);
+      transform: translateY(-1px);
+    }
+
+    .dream-box label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fda4af;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dream-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      background: #f43f5e;
+      box-shadow: 0 0 8px rgba(244, 63, 94, 0.8);
+    }
+
+    .dream-box input {
+      width: 100%;
+      text-align: left;
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      padding: 10px 12px;
+      border-color: rgba(244, 63, 94, 0.55);
+      background: rgba(24, 6, 12, 0.85);
+    }
+
+    .dream-box input:focus {
+      border-color: #fb7185;
+    }
+
+    .car-controls-bar {
+      background: rgba(69, 10, 26, 0.32);
+      border: 1.5px solid rgba(244, 63, 94, 0.55);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .car-controls-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fda4af;
+      text-align: center;
+    }
+
+    .car-buttons-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-car {
+      background: rgba(244, 63, 94, 0.22);
+      color: #ffe4e6;
+      border: 1.5px solid rgba(244, 63, 94, 0.7);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-car:hover, .btn-car.active-drive {
+      background: #e11d48;
+      color: #ffffff;
+      border-color: #fda4af;
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-preset {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fecdd3;
+      border: 1px solid rgba(244, 63, 94, 0.55);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-preset:hover {
+      background: rgba(244, 63, 94, 0.34);
+      border-color: #fb7185;
+      color: #fff;
     }
 
     .options-grid {
@@ -399,6 +560,16 @@
       background: var(--accent-hover);
     }
 
+    .btn-dream-action {
+      background: #e11d48;
+      color: #fff;
+      border: 1px solid #fda4af;
+    }
+
+    .btn-dream-action:hover {
+      background: #be123c;
+    }
+
     .btn-danger {
       background: #dc2626;
       color: #fff;
@@ -442,24 +613,31 @@
     .feedback {
       text-align: center;
       font-family: var(--font-heading);
-      font-size: 1.3rem;
+      font-size: 1.15rem;
       font-weight: 800;
-      min-height: 36px;
+      min-height: 32px;
     }
 
     .feedback.correct { color: var(--success); }
     .feedback.wrong { color: var(--danger); }
+    .feedback.dream-info { color: #fda4af; }
 
     .formula-hint {
       text-align: center;
       font-size: 0.9rem;
       font-weight: 500;
-      color: #94a3b8;
+      color: #cbd5e1;
       background: rgba(15, 23, 42, 0.55);
       padding: 10px 14px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       line-height: 1.5;
+    }
+
+    .formula-hint.dream-hint {
+      background: rgba(69, 10, 26, 0.38);
+      border-color: rgba(244, 63, 94, 0.6);
+      color: #ffe4e6;
     }
 
     /* Modal / Dialog */
@@ -497,19 +675,21 @@
       display: none !important;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 650px) {
       .container { padding: 15px; }
       header h1 { font-size: 1.6rem; }
       .input-group { flex-direction: column; width: 100%; }
       input, button { width: 100%; }
       .options-grid { flex-direction: column; }
       .user-panel { flex-direction: column; }
+      .dream-inputs { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-<audio id="bgMusic" src="zak_storm_intro.mp3" loop preload="auto" playsinline></audio>
+<audio id="menuMusic" src="zak_storm_intro.mp3" loop preload="auto" playsinline></audio>
+<audio id="gameMusic" src="gameplay_music.mp3" loop preload="auto" playsinline></audio>
 
 <div class="container">
   <!-- USER / ADMIN BAR -->
@@ -578,6 +758,16 @@
       </div>
     </div>
 
+    <!-- SPEZIAL-LEVEL: TRAUM (Roter Kasten statt Albtraum) -->
+    <div class="section-title dream-title">Spezial-Modus: Funktionen &amp; Transformationen</div>
+    <div class="level-grid">
+      <div class="level-card dream-level" id="cardLvl7" onclick="selectLevel(7)">
+        <span>★</span>
+        <span class="card-label">Traum</span>
+        <span class="check-mark" id="checkLvl7"></span>
+      </div>
+    </div>
+
     <div class="menu-msg" id="menuMsg"></div>
   </div>
 
@@ -593,7 +783,7 @@
       <h1 id="topicDisplay">Der Satz des Pythagoras</h1>
     </header>
 
-    <div class="canvas-container">
+    <div class="canvas-container" id="canvasContainer">
       <div id="cutsceneOverlay" class="cutscene-overlay hidden">6 months later</div>
       <canvas id="gameCanvas" width="800" height="450"></canvas>
     </div>
@@ -607,6 +797,50 @@
       <div class="input-group" id="lvl1Controls">
         <input type="text" id="answerInput" placeholder="Wert eingeben">
         <button type="button" class="btn-submit" id="submitBtn">Überprüfen</button>
+        <button type="button" class="btn-car hidden" id="moveLeftBtn">← Links gehen</button>
+        <button type="button" class="btn-car hidden" id="moveRightBtn">Rechts gehen →</button>
+        <button type="button" class="btn-car hidden" id="jumpCharBtn">⬆ Springen</button>
+      </div>
+
+      <!-- Spezial-Steuerung für Level TRAUM (Rote Kästen, 2 Funktionen + Stickman im Auto) -->
+      <div class="dream-controls hidden" id="dreamControls">
+        <div class="dream-inputs">
+          <div class="dream-box">
+            <label for="baseFnInput">
+              <span class="dream-dot"></span>
+              1. Feld: Grundfunktion f(x) =
+            </label>
+            <input type="text" id="baseFnInput" value="0.2*x^2 - 4" placeholder="z.B. 2*x + 3, 0.2*x^2 - 4, 24/x">
+          </div>
+          <div class="dream-box">
+            <label for="transFnInput">
+              <span class="dream-dot"></span>
+              2. Feld: g(x) (Verschieben / Strecken / Spiegeln) =
+            </label>
+            <input type="text" id="transFnInput" value="2*f(x - 5) + 3" placeholder="z.B. -f(x + 4) + 2, 2*f(x - 5)">
+          </div>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="btn-preset" onclick="applyDreamPreset('2*x - 4', 'f(x + 6) + 3')">Verschieben: f(x+6)+3</button>
+          <button type="button" class="btn-preset" onclick="applyDreamPreset('0.2*x^2 - 5', '2*f(x - 5)')">Strecken: 2·f(x-5)</button>
+          <button type="button" class="btn-preset" onclick="applyDreamPreset('0.05*x^3 - 1.5*x', '-f(x + 3) + 4')">Spiegeln: -f(x+3)+4</button>
+          <button type="button" class="btn-preset" onclick="applyDreamPreset('24/x', 'f(x - 6) + 5')">Gebrochen: 24/x</button>
+        </div>
+
+        <div class="car-controls-bar">
+          <div class="car-controls-title">
+            Stickman im Auto steuern (Pfeiltasten ← / →, A / D, Leertaste/↑ für Hopser): fährt auf den Funktionen – am Bildschirmrand zurück zum Anfang!
+          </div>
+          <div class="car-buttons-row">
+            <button type="button" class="btn-dream-action" onclick="plotDreamFunctions()">2 Funktionen zeichnen</button>
+            <button type="button" class="btn-car" id="carLeftBtn">← Rückwärts</button>
+            <button type="button" class="btn-car" id="carRightBtn">Vorwärts →</button>
+            <button type="button" class="btn-car" id="carHopBtn">⬆ Hopser</button>
+            <button type="button" class="btn-car" onclick="toggleAutoCruise()" id="autoCruiseBtn">Auto-Fahrt: An/Aus</button>
+            <button type="button" class="btn-car" onclick="resetDreamCarToStart()">↻ Zum Anfang</button>
+          </div>
+        </div>
       </div>
 
       <!-- Timer Bar für Level 4 -->
@@ -658,9 +892,30 @@
 </div>
 
 <script>
-  const bgMusic = document.getElementById('bgMusic');
-  bgMusic.volume = 0.65;
+  // Abruf des Hintergrundbildes (IMG_1215_3.jpeg) aus dem Repository / Ordner
+  const bgPhoto = new Image();
+  bgPhoto.src = "IMG_1215_3.jpeg";
+  let bgPhotoLoaded = false;
+  bgPhoto.onload = () => {
+    bgPhotoLoaded = true;
+    drawScene();
+  };
+
+  const menuMusic = document.getElementById('menuMusic');
+  const gameMusic = document.getElementById('gameMusic');
+  menuMusic.volume = 0.65;
+  gameMusic.volume = 0.55;
+
   let isMuted = false;
+  let activeTrackMode = 'menu';
+
+  function getActiveAudio() {
+    return activeTrackMode === 'game' ? gameMusic : menuMusic;
+  }
+
+  function getInactiveAudio() {
+    return activeTrackMode === 'game' ? menuMusic : gameMusic;
+  }
 
   function updateMuteButtons() {
     const label = isMuted ? 'Musik: Aus' : 'Musik: An';
@@ -673,30 +928,42 @@
     });
   }
 
-  function ensureMusicPlaying() {
-    if (isMuted) return;
-    bgMusic.muted = false;
-    const playPromise = bgMusic.play();
+  function syncAudioTracks() {
+    const current = getActiveAudio();
+    const other = getInactiveAudio();
+
+    if (!other.paused) {
+      other.pause();
+    }
+
+    if (isMuted) {
+      current.muted = true;
+      current.pause();
+      return;
+    }
+
+    current.muted = false;
+    const playPromise = current.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {});
     }
   }
 
+  function setMusicMode(mode) {
+    activeTrackMode = mode === 'game' ? 'game' : 'menu';
+    syncAudioTracks();
+  }
+
   function toggleMute() {
     isMuted = !isMuted;
-    bgMusic.muted = isMuted;
-    if (isMuted) {
-      bgMusic.pause();
-    } else {
-      ensureMusicPlaying();
-    }
+    syncAudioTracks();
     updateMuteButtons();
   }
 
   ['pointerdown', 'touchstart', 'keydown'].forEach(evtName => {
     document.addEventListener(evtName, () => {
       if (!isMuted) {
-        ensureMusicPlaying();
+        syncAudioTracks();
       }
     }, { passive: true });
   });
@@ -708,6 +975,7 @@
   const gameView = document.getElementById('gameView');
   const menuMsg = document.getElementById('menuMsg');
   const cutsceneOverlay = document.getElementById('cutsceneOverlay');
+  const canvasContainer = document.getElementById('canvasContainer');
 
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
@@ -728,13 +996,20 @@
 
   const lvl1Controls = document.getElementById('lvl1Controls');
   const choiceControls = document.getElementById('choiceControls');
+  const dreamControls = document.getElementById('dreamControls');
+  const baseFnInput = document.getElementById('baseFnInput');
+  const transFnInput = document.getElementById('transFnInput');
+
+  const moveLeftBtn = document.getElementById('moveLeftBtn');
+  const moveRightBtn = document.getElementById('moveRightBtn');
+  const jumpCharBtn = document.getElementById('jumpCharBtn');
 
   // Spiel-Zustand & Fortlaufende Streaks
   let currentLevel = 1;
   let currentUser = localStorage.getItem('mathe_username') || '';
   let isAdmin = localStorage.getItem('mathe_is_admin') === 'true';
-  let passedLevels = JSON.parse(localStorage.getItem('mathe_passed_levels')) || { 0: false, 1: false, 2: false, 3: false, 4: false, 5: false, 6: false };
-  const streaks = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+  let passedLevels = JSON.parse(localStorage.getItem('mathe_passed_levels')) || { 0: false, 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false };
+  const streaks = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 };
 
   // Vorgeschichte (Level 0) Schrittzähler
   let storyStep = 0;
@@ -756,6 +1031,14 @@
   let gameState = 'IDLE';
   let animProgress = 0;
 
+  // Manuelle Charakter-Steuerung (Gehen & Springen vor/nach dem Lösen)
+  let charOffsetX = 0;
+  let charJumpY = 0;
+  let charJumpVel = 0;
+  let walkCycle = 0;
+  let moveLeftHeld = false;
+  let moveRightHeld = false;
+
   // Level 4 Timer (12 Sekunden)
   const LEVEL4_MAX_TIME = 12;
   let level4Timer = null;
@@ -765,6 +1048,19 @@
   // Level 6 (5 Platten - Ähnliche Dreiecke) Zustand
   let currentPlateIndex = 0;
   let stickmanStamina = 100;
+
+  // Level 7 ("Traum" 50x50 Doppel-Funktionsplotter + Stickman im Auto) Zustand
+  let compiledBaseFn = null;
+  let compiledTransFn = null;
+  let dreamErrorMsg = '';
+  let dreamCarX = -22; // im Koordinatensystem [-25, +25]
+  let dreamCarHopY = 0;
+  let dreamCarHopVel = 0;
+  let dreamCarDir = 1;
+  let dreamAutoCruise = false;
+  let dreamCarLeftHeld = false;
+  let dreamCarRightHeld = false;
+  let dreamWheelAngle = 0;
 
   function saveProgress() {
     localStorage.setItem('mathe_passed_levels', JSON.stringify(passedLevels));
@@ -846,14 +1142,224 @@
     return num.toFixed(2).replace('.', ',');
   }
 
+  function configureCanvasDimensions(isDream) {
+    if (isDream) {
+      canvas.width = 500;
+      canvas.height = 500;
+      canvasContainer.classList.add('dream-screen');
+    } else {
+      canvas.width = 800;
+      canvas.height = 450;
+      canvasContainer.classList.remove('dream-screen');
+    }
+  }
+
+  function drawBackgroundPhotoOrFallback() {
+    if (bgPhotoLoaded && bgPhoto.complete && bgPhoto.naturalWidth > 0) {
+      ctx.drawImage(bgPhoto, 0, 0, canvas.width, canvas.height);
+    } else {
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0, '#0b2545');
+      grad.addColorStop(0.65, '#134074');
+      grad.addColorStop(1, '#2c1e16');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
+  function triggerCharacterJump() {
+    if (currentLevel === 7) {
+      if (dreamCarHopY <= 0.01) {
+        dreamCarHopVel = 14;
+      }
+      return;
+    }
+    if (charJumpY <= 0.1) {
+      charJumpVel = 9.5;
+    }
+  }
+
+  function updateManualMovement() {
+    let moved = false;
+
+    if (currentLevel === 7) {
+      let driveSpeed = 0;
+      if (dreamCarLeftHeld) {
+        driveSpeed -= 0.18;
+        dreamCarDir = -1;
+      }
+      if (dreamCarRightHeld) {
+        driveSpeed += 0.18;
+        dreamCarDir = 1;
+      }
+      if (dreamAutoCruise && !dreamCarLeftHeld && !dreamCarRightHeld) {
+        driveSpeed += dreamCarDir * 0.12;
+      }
+
+      if (driveSpeed !== 0) {
+        dreamCarX += driveSpeed;
+        dreamWheelAngle += driveSpeed * 0.45;
+        if (dreamCarX > 25) {
+          dreamCarX = -23;
+          feedback.textContent = 'Grenze erreicht – Auto zurück zum Anfang!';
+          feedback.className = 'feedback dream-info';
+        } else if (dreamCarX < -25) {
+          dreamCarX = -23;
+          feedback.textContent = 'Grenze erreicht – Auto zurück zum Anfang!';
+          feedback.className = 'feedback dream-info';
+        }
+        moved = true;
+      }
+
+      if (dreamCarHopY > 0 || dreamCarHopVel !== 0) {
+        dreamCarHopY += dreamCarHopVel * 0.08;
+        dreamCarHopVel -= 0.75;
+        if (dreamCarHopY <= 0) {
+          dreamCarHopY = 0;
+          dreamCarHopVel = 0;
+        }
+        moved = true;
+      }
+
+      if (moved && currentLevel === 7) {
+        drawScene();
+      }
+      return;
+    }
+
+    if (moveLeftHeld) {
+      charOffsetX = Math.max(-220, charOffsetX - 3.6);
+      walkCycle += 0.22;
+      moved = true;
+    }
+    if (moveRightHeld) {
+      charOffsetX = Math.min(140, charOffsetX + 3.6);
+      walkCycle += 0.22;
+      moved = true;
+    }
+
+    if (charJumpY > 0 || charJumpVel !== 0) {
+      charJumpY += charJumpVel;
+      charJumpVel -= 0.55;
+      if (charJumpY <= 0) {
+        charJumpY = 0;
+        charJumpVel = 0;
+      }
+      moved = true;
+    }
+
+    if (moved && gameState === 'IDLE') {
+      drawScene();
+    }
+  }
+
+  setInterval(updateManualMovement, 20);
+
+  function bindHoldButton(btn, onPress, onRelease) {
+    if (!btn) return;
+    const start = (e) => {
+      e.preventDefault();
+      btn.classList.add('active-drive');
+      onPress();
+    };
+    const end = () => {
+      btn.classList.remove('active-drive');
+      onRelease();
+    };
+    btn.addEventListener('pointerdown', start);
+    btn.addEventListener('pointerup', end);
+    btn.addEventListener('pointerleave', end);
+    btn.addEventListener('pointercancel', end);
+  }
+
+  bindHoldButton(moveLeftBtn, () => { moveLeftHeld = true; }, () => { moveLeftHeld = false; });
+  bindHoldButton(moveRightBtn, () => { moveRightHeld = true; }, () => { moveRightHeld = false; });
+  if (jumpCharBtn) {
+    jumpCharBtn.addEventListener('click', triggerCharacterJump);
+  }
+
+  bindHoldButton(
+    document.getElementById('carLeftBtn'),
+    () => { dreamCarLeftHeld = true; },
+    () => { dreamCarLeftHeld = false; }
+  );
+  bindHoldButton(
+    document.getElementById('carRightBtn'),
+    () => { dreamCarRightHeld = true; },
+    () => { dreamCarRightHeld = false; }
+  );
+  const carHopBtn = document.getElementById('carHopBtn');
+  if (carHopBtn) {
+    carHopBtn.addEventListener('click', triggerCharacterJump);
+  }
+
+  function toggleAutoCruise() {
+    dreamAutoCruise = !dreamAutoCruise;
+    const btn = document.getElementById('autoCruiseBtn');
+    if (btn) {
+      btn.classList.toggle('active-drive', dreamAutoCruise);
+      btn.textContent = dreamAutoCruise ? 'Auto-Fahrt: AN' : 'Auto-Fahrt: An/Aus';
+    }
+  }
+
+  function resetDreamCarToStart() {
+    dreamCarX = -23;
+    dreamCarHopY = 0;
+    dreamCarHopVel = 0;
+    dreamCarDir = 1;
+    feedback.textContent = 'Stickman im Auto zurück zum Anfang gesetzt.';
+    feedback.className = 'feedback dream-info';
+    drawScene();
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (gameView.classList.contains('hidden')) return;
+    const activeTag = document.activeElement ? document.activeElement.tagName : '';
+    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+
+    if (currentLevel === 7) {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        dreamCarLeftHeld = true;
+      } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+        dreamCarRightHeld = true;
+      } else if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+        e.preventDefault();
+        triggerCharacterJump();
+      }
+      return;
+    }
+
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+      moveLeftHeld = true;
+    } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+      moveRightHeld = true;
+    } else if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+      e.preventDefault();
+      triggerCharacterJump();
+    }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+      moveLeftHeld = false;
+      dreamCarLeftHeld = false;
+    } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+      moveRightHeld = false;
+      dreamCarRightHeld = false;
+    }
+  });
+
   function showMenu() {
+    setMusicMode('menu');
     if (level4Timer) clearInterval(level4Timer);
+    configureCanvasDimensions(false);
     gameView.classList.add('hidden');
     menuView.classList.remove('hidden');
     menuMsg.textContent = '';
+    formulaHint.classList.remove('dream-hint');
     updateUI();
 
-    for (let i = 0; i <= 6; i++) {
+    for (let i = 0; i <= 7; i++) {
       const checkMark = document.getElementById(`checkLvl${i}`);
       const card = document.getElementById(`cardLvl${i}`);
 
@@ -868,8 +1374,7 @@
   }
 
   function selectLevel(lvl) {
-    ensureMusicPlaying();
-    if (!isAdmin) {
+    if (!isAdmin && lvl !== 0 && lvl !== 7) {
       if (lvl > 1 && !passedLevels[lvl - 1]) {
         menuMsg.textContent = `Du musst Level ${lvl - 1} zuerst bestehen! (Oder nutze die Admin-Option)`;
         return;
@@ -877,6 +1382,7 @@
     }
 
     currentLevel = lvl;
+    setMusicMode('game');
     menuView.classList.add('hidden');
     gameView.classList.remove('hidden');
 
@@ -900,15 +1406,41 @@
     }
   }
 
+  function setManualCharControlsVisible(visible) {
+    [moveLeftBtn, moveRightBtn, jumpCharBtn].forEach(btn => {
+      if (!btn) return;
+      if (visible) btn.classList.remove('hidden');
+      else btn.classList.add('hidden');
+    });
+  }
+
   function initRound() {
     if (level4Timer) clearInterval(level4Timer);
     gameState = 'IDLE';
     animProgress = 0;
-    levelDisplay.textContent = currentLevel === 0 ? 'Vorgeschichte ★' : (currentLevel === 6 ? `Medium Level 6 (Platte ${currentPlateIndex + 1}/5)` : `Level ${currentLevel}`);
+    charOffsetX = 0;
+    charJumpY = 0;
+    charJumpVel = 0;
+
+    configureCanvasDimensions(currentLevel === 7);
+    formulaHint.classList.toggle('dream-hint', currentLevel === 7);
+
+    if (currentLevel === 0) {
+      levelDisplay.textContent = 'Vorgeschichte ★';
+    } else if (currentLevel === 7) {
+      levelDisplay.textContent = 'Traum ★ (50 × 50)';
+    } else if (currentLevel === 6) {
+      levelDisplay.textContent = `Medium Level 6 (Platte ${currentPlateIndex + 1}/5)`;
+    } else {
+      levelDisplay.textContent = `Level ${currentLevel}`;
+    }
+
     feedback.textContent = '';
     feedback.className = 'feedback';
     nextBtn.style.display = 'none';
     timerContainer.classList.add('hidden');
+    dreamControls.classList.add('hidden');
+    setManualCharControlsVisible(false);
 
     if (currentLevel === 0) {
       setupStoryStep();
@@ -916,9 +1448,10 @@
     else if (currentLevel === 1) {
       lvl1Controls.classList.remove('hidden');
       choiceControls.classList.add('hidden');
+      setManualCharControlsVisible(true);
       topicDisplay.textContent = 'Der Satz des Pythagoras';
-      questionBox.innerHTML = `Berechne die Höhe des Turms (<span style="color:#3b82f6; font-weight:bold;">a in m</span>), bevor der Stickman herunterspringt!`;
-      formulaHint.innerHTML = `Formel: a² + b² = c² &nbsp;|&nbsp; a = √(c² - b²)`;
+      questionBox.innerHTML = `Laufe/springe erst mit dem Stickman &amp; löse dann die Aufgabe: Berechne die Höhe des Turms (<span style="color:#3b82f6; font-weight:bold;">a in m</span>)!`;
+      formulaHint.innerHTML = `Formel: a² + b² = c² &nbsp;|&nbsp; a = √(c² - b²) &nbsp;|&nbsp; Steuerung: ← / → gehen, Leertaste/⬆ springen`;
 
       answerInput.type = "number";
       answerInput.placeholder = "Höhe in m";
@@ -948,6 +1481,7 @@
     else if (currentLevel === 4) {
       lvl1Controls.classList.remove('hidden');
       choiceControls.classList.add('hidden');
+      setManualCharControlsVisible(true);
       timerContainer.classList.remove('hidden');
       topicDisplay.textContent = 'Wurzelfunktionen & Laser-Ausweichmanöver';
       answerInput.type = "number";
@@ -957,6 +1491,7 @@
     else if (currentLevel === 5) {
       lvl1Controls.classList.remove('hidden');
       choiceControls.classList.add('hidden');
+      setManualCharControlsVisible(true);
       topicDisplay.textContent = 'Die Fight-Club-Formel: A · B · C = X';
       answerInput.type = "number";
 
@@ -965,13 +1500,304 @@
     else if (currentLevel === 6) {
       lvl1Controls.classList.remove('hidden');
       choiceControls.classList.add('hidden');
+      setManualCharControlsVisible(true);
       topicDisplay.textContent = 'Ähnliche Dreiecke: Die 5 Schwebenden Platten';
       answerInput.type = "number";
 
       setupLevel6Problem();
     }
+    else if (currentLevel === 7) {
+      setupDreamLevel();
+    }
 
     drawScene();
+  }
+
+  // --- LEVEL 7: TRAUM (ROTE KÄSTEN, 2 FUNKTIONEN + STICKMAN IM AUTO) ---
+  function sanitizeMathExpr(raw, allowFCall) {
+    let expr = (raw || '').trim().replace(/,/g, '.');
+    if (!expr) return null;
+
+    const safeCheck = expr
+      .replace(/ (sin|cos|tan|sqrt|abs|log|ln|exp|pi|e|f|x) /gi, '')
+      .replace(/[0-9+\-*/^().\s]/g, '');
+    if (safeCheck.length > 0) {
+      throw new Error('Ungültige Zeichen in der Formel');
+    }
+
+    if (!allowFCall && / f\s*\(/i.test(expr)) {
+      throw new Error('Im 1. Feld f(x) bitte nur Ausdrücke mit x eingeben');
+    }
+
+    expr = expr.replace(/\^/g, '**');
+    expr = expr.replace(/(\d)\s*(x|f\s*\(|\()/gi, '$1*$2');
+    expr = expr.replace(/(x|\))\s*(\d|x|f\s*\(|\()/gi, '$1*$2');
+
+    expr = expr
+      .replace(/ pi /gi, 'Math.PI')
+      .replace(/ sqrt\s*\(/gi, 'Math.sqrt(')
+      .replace(/ abs\s*\(/gi, 'Math.abs(')
+      .replace(/ sin\s*\(/gi, 'Math.sin(')
+      .replace(/ cos\s*\(/gi, 'Math.cos(')
+      .replace(/ tan\s*\(/gi, 'Math.tan(')
+      .replace(/ ln\s*\(/gi, 'Math.log(')
+      .replace(/ log\s*\(/gi, 'Math.log10(');
+
+    return expr;
+  }
+
+  function compileBaseFunction(rawBase) {
+    const jsExpr = sanitizeMathExpr(rawBase, false);
+    if (!jsExpr) return null;
+    const fn = new Function('x', `"use strict"; return (${jsExpr});`);
+    fn(1);
+    return fn;
+  }
+
+  function compileTransformedFunction(rawTrans, baseFn) {
+    const jsExpr = sanitizeMathExpr(rawTrans, true);
+    if (!jsExpr || !baseFn) return null;
+    const fn = new Function('x', 'f', `"use strict"; return (${jsExpr});`);
+    fn(1, baseFn);
+    return fn;
+  }
+
+  function applyDreamPreset(baseStr, transStr) {
+    baseFnInput.value = baseStr;
+    transFnInput.value = transStr;
+    plotDreamFunctions();
+  }
+
+  function plotDreamFunctions() {
+    dreamErrorMsg = '';
+    compiledBaseFn = null;
+    compiledTransFn = null;
+
+    const rawBase = baseFnInput.value.trim();
+    const rawTrans = transFnInput.value.trim();
+
+    try {
+      if (rawBase) {
+        compiledBaseFn = compileBaseFunction(rawBase);
+      }
+      if (rawTrans && compiledBaseFn) {
+        compiledTransFn = compileTransformedFunction(rawTrans, compiledBaseFn);
+      } else if (rawTrans && !compiledBaseFn) {
+        dreamErrorMsg = 'Bitte zuerst im 1. Feld eine gültige Funktion f(x) eingeben.';
+      }
+    } catch (err) {
+      dreamErrorMsg = 'Formel nicht erkannt – prüfe Klammern und Zeichen (z.B. 2*x + 3 oder -f(x + 4) + 2).';
+    }
+
+    if (dreamErrorMsg) {
+      feedback.textContent = dreamErrorMsg;
+      feedback.className = 'feedback wrong';
+    } else {
+      const parts = [];
+      if (compiledBaseFn) parts.push(`f(x) = ${rawBase}`);
+      if (compiledTransFn) parts.push(`g(x) = ${rawTrans}`);
+      feedback.textContent = parts.length
+        ? `Traum aktiv (2 Funktionen): ${parts.join('  |  ')}`
+        : 'Gib im 1. Feld eine Funktion ein.';
+      feedback.className = 'feedback dream-info';
+      passedLevels[7] = true;
+      saveProgress();
+    }
+
+    drawScene();
+  }
+
+  function setupDreamLevel() {
+    lvl1Controls.classList.add('hidden');
+    choiceControls.classList.add('hidden');
+    dreamControls.classList.remove('hidden');
+
+    dreamCarX = -23;
+    dreamCarHopY = 0;
+    dreamCarHopVel = 0;
+    dreamCarDir = 1;
+
+    topicDisplay.textContent = 'Traum: 50×50 Funktionen & Auto-Fahrt';
+    questionBox.innerHTML = `Schreibe zuerst im <span style="color:#fb7185; font-weight:bold;">1. roten Feld</span> deine Funktion <b>f(x)</b> und im <span style="color:#fb7185; font-weight:bold;">2. roten Feld</span> <b>g(x)</b> (verschieben, strecken, spiegeln). Danach fährt der <b>Stickman im Auto</b> durch die Funktionen!`;
+    formulaHint.innerHTML = `<b>2 Funktionen im 50×50-Feld (-25 bis +25):</b> Verschieben: <b>f(x ± c)</b> / <b>f(x) ± d</b> &nbsp;|&nbsp; Strecken: <b>a·f(x)</b> &nbsp;|&nbsp; Spiegeln: <b>-f(x)</b> &nbsp;|&nbsp; Am Rand zurück zum Anfang!`;
+
+    plotDreamFunctions();
+  }
+
+  function evaluateDreamCarY(xCoord) {
+    const activeFn = compiledTransFn || compiledBaseFn;
+    if (!activeFn) return 0;
+    try {
+      const yVal = activeFn(xCoord);
+      if (typeof yVal === 'number' && Number.isFinite(yVal)) {
+        return Math.max(-23, Math.min(23, yVal));
+      }
+    } catch (e) {}
+    return 0;
+  }
+
+  function drawDream50x50() {
+    const w = canvas.width;
+    const h = canvas.height;
+    const minCoord = -25;
+    const maxCoord = 25;
+    const span = maxCoord - minCoord;
+
+    const toPxX = (x) => ((x - minCoord) / span) * w;
+    const toPxY = (y) => ((maxCoord - y) / span) * h;
+
+    drawBackgroundPhotoOrFallback();
+
+    // Roter Traum-Schleier über das abgerufene Bild, damit Raster & Funktionen klar erkennbar bleiben
+    ctx.fillStyle = 'rgba(28, 6, 15, 0.56)';
+    ctx.fillRect(0, 0, w, h);
+
+    // 50x50 Raster (1er-Schritte, alle 5 stärker)
+    ctx.lineWidth = 1;
+    for (let v = minCoord; v <= maxCoord; v += 1) {
+      const px = toPxX(v);
+      const py = toPxY(v);
+      ctx.strokeStyle = (v % 5 === 0) ? 'rgba(254, 205, 211, 0.25)' : 'rgba(244, 63, 94, 0.10)';
+      ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, h); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(w, py); ctx.stroke();
+    }
+
+    // Hauptachsen in Rot-Weiß
+    const zeroX = toPxX(0);
+    const zeroY = toPxY(0);
+    ctx.strokeStyle = 'rgba(255, 228, 230, 0.72)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(zeroX, 0); ctx.lineTo(zeroX, h); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, zeroY); ctx.lineTo(w, zeroY); ctx.stroke();
+
+    ctx.fillStyle = '#ffe4e6';
+    ctx.font = '600 10px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    for (let tick = -20; tick <= 20; tick += 5) {
+      if (tick === 0) continue;
+      ctx.fillText(tick.toString(), toPxX(tick), zeroY + 13);
+      ctx.fillText(tick.toString(), zeroX - 14, toPxY(tick) + 3);
+    }
+    ctx.fillText('x', w - 10, zeroY - 6);
+    ctx.fillText('y', zeroX + 10, 12);
+
+    const plotCurve = (fn, color, lineDash = []) => {
+      if (!fn) return;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.8;
+      ctx.setLineDash(lineDash);
+
+      ctx.beginPath();
+      let penDown = false;
+      let prevY = null;
+      const step = 0.08;
+
+      for (let x = minCoord; x <= maxCoord; x += step) {
+        let y;
+        try {
+          y = fn(x);
+        } catch (e) {
+          penDown = false;
+          prevY = null;
+          continue;
+        }
+
+        if (typeof y !== 'number' || !Number.isFinite(y) || Math.abs(y) > 80) {
+          penDown = false;
+          prevY = null;
+          continue;
+        }
+
+        if (prevY !== null && Math.abs(y - prevY) > 22) {
+          penDown = false;
+        }
+
+        const px = toPxX(x);
+        const py = toPxY(y);
+
+        if (!penDown) {
+          ctx.moveTo(px, py);
+          penDown = true;
+        } else {
+          ctx.lineTo(px, py);
+        }
+        prevY = y;
+      }
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    // Beide Funktionen gleichzeitig zeichnen
+    plotCurve(compiledBaseFn, '#38bdf8', []);
+    plotCurve(compiledTransFn, '#fb7185', [6, 3]);
+
+    // Stickman im Auto auf der Funktion fahren lassen
+    const carYCoord = evaluateDreamCarY(dreamCarX);
+    const carPxX = toPxX(dreamCarX);
+    const carPxY = toPxY(carYCoord) - dreamCarHopY * 3;
+    drawStickmanCar(carPxX, carPxY, dreamCarDir, dreamWheelAngle);
+
+    // Rote Legende oben links
+    ctx.fillStyle = 'rgba(69, 10, 26, 0.88)';
+    ctx.fillRect(10, 10, 210, 50);
+    ctx.strokeStyle = 'rgba(244, 63, 94, 0.85)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(10, 10, 210, 50);
+
+    ctx.textAlign = 'left';
+    ctx.font = '700 11px Inter, sans-serif';
+    ctx.fillStyle = '#7dd3fc';
+    ctx.fillText('━━  1. Feld: f(x)', 18, 29);
+    ctx.fillStyle = '#fda4af';
+    ctx.fillText('┈┈  2. Feld: g(x) + Stickman-Auto', 18, 47);
+  }
+
+  function drawStickmanCar(cx, cy, dir, wheelAngle) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    if (dir < 0) {
+      ctx.scale(-1, 1);
+    }
+
+    // Stickman im Auto
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2.4;
+    ctx.fillStyle = '#fda4af';
+    ctx.beginPath(); ctx.arc(2, -24, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(2, -18.5); ctx.lineTo(2, -10); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(2, -16); ctx.lineTo(10, -13); ctx.stroke();
+
+    // Rotes Auto-Chassis
+    ctx.fillStyle = '#e11d48';
+    ctx.strokeStyle = '#ffe4e6';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.roundRect(-18, -11, 36, 10, 4);
+    ctx.fill();
+    ctx.stroke();
+
+    // Kabine
+    ctx.fillStyle = '#fb7185';
+    ctx.beginPath();
+    ctx.roundRect(-9, -18, 17, 8, 3);
+    ctx.fill();
+    ctx.stroke();
+
+    // Räder
+    [-10, 10].forEach(wx => {
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.arc(wx, 0, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fda4af';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(wx - Math.cos(wheelAngle) * 4, -Math.sin(wheelAngle) * 4);
+      ctx.lineTo(wx + Math.cos(wheelAngle) * 4, Math.sin(wheelAngle) * 4);
+      ctx.stroke();
+    });
+
+    ctx.restore();
   }
 
   // --- VORGESCHICHTE (LEVEL 0) ---
@@ -1120,7 +1946,6 @@
         B_percent: 4,
         C: 1500,
         X: 12000000,
-        recallCost: 18000000,
         prompt: `<b>Der Deal des Schmugglers (Fight-Club-Formel):</b><br>Ein Konzern prüft einen geheimen Rückruf mit <span style="color:#38bdf8; font-weight:bold;">A · B · C = X</span>:<br>• <b>A = 200.000</b> Fahrzeuge im Umlauf<br>• <b>B = 4 %</b> Ausfallwahrscheinlichkeit (als Dezimalzahl 0,04)<br>• <b>C = 1.500 €</b> durchschnittliche Schadenssumme pro Fall<br><span style="color:#f59e0b; font-weight:bold;">Berechne die erwarteten Gesamtkosten X (in Mio. €)!</span>`,
         placeholder: 'X in Mio. € (z.B. 12)',
         answer: 12,
@@ -1157,7 +1982,7 @@
     currentProblem = prob;
 
     questionBox.innerHTML = prob.prompt;
-    formulaHint.innerHTML = `<b>Erklärung der Formel A · B · C = X:</b> <b>A</b> = Gesamtanzahl · <b>B</b> = Ausfallwahrscheinlichkeit (Prozent als Dezimalzahl) · <b>C</b> = Kosten pro Fall = <b>X</b> (Gesamtschaden). Liegt X unter den Rückrufkosten, wird kein Rückruf gestartet!`;
+    formulaHint.innerHTML = `<b>Erklärung der Formel A · B · C = X:</b> <b>A</b> = Gesamtanzahl · <b>B</b> = Ausfallwahrscheinlichkeit (Prozent als Dezimalzahl) · <b>C</b> = Kosten pro Fall = <b>X</b> (Gesamtschaden).`;
 
     answerInput.placeholder = prob.placeholder;
     answerInput.value = '';
@@ -1186,11 +2011,11 @@
       bPrime
     };
 
-    questionBox.innerHTML = `<b>Platte ${currentPlateIndex + 1} von 5 (Energie: ${stickmanStamina}%):</b> Der Schmuggler hat dich eingesperrt! Beide Dreiecke haben die gleichen Winkel (<b>α = ${t.alpha}°</b>, <b>β = ${t.beta}°</b>) und sind daher <b>ähnlich (WW-Satz)</b>.<br>Kleines Dreieck: Mittelseite <b>b = ${formatNumber(t.b)} m</b>, Hauptseite <b>c = ${formatNumber(t.c)} m</b>.<br>Großes Sprung-Dreieck: Hauptseite <span style="color:#38bdf8; font-weight:bold;">c' = ${formatNumber(cPrime)} m</span>. <span style="color:#f59e0b; font-weight:bold;">Berechne die gesuchte Mittelseite b' (in m) für den Sprung!</span>`;
+    questionBox.innerHTML = `<b>Platte ${currentPlateIndex + 1} von 5 (Energie: ${stickmanStamina}%):</b> Beide Dreiecke haben die gleichen Winkel (<b>α = ${t.alpha}°</b>, <b>β = ${t.beta}°</b>) und sind daher <b>ähnlich (WW-Satz)</b>.<br>Kleines Dreieck: Mittelseite <b>b = ${formatNumber(t.b)} m</b>, Hauptseite <b>c = ${formatNumber(t.c)} m</b>.<br>Großes Sprung-Dreieck: Hauptseite <span style="color:#38bdf8; font-weight:bold;">c' = ${formatNumber(cPrime)} m</span>. <span style="color:#f59e0b; font-weight:bold;">Berechne die gesuchte Mittelseite b' (in m) für den Sprung!</span>`;
 
     formulaHint.innerHTML = `<b>Ähnlichkeitssatz (WW):</b> Gleiche Winkel ⇒ konstantes Seitenverhältnis! &nbsp;|&nbsp; Streckungsfaktor <b>k = c' / c</b> &nbsp;|&nbsp; Gesuchte Mittelseite <b>b' = b · k</b>`;
 
-    answerInput.placeholder = `Mittelseite b' in m (5–10 m)`;
+    answerInput.placeholder = `Mittelseite b' in m`;
     answerInput.value = '';
     answerInput.disabled = false;
     submitBtn.style.display = 'inline-block';
@@ -1202,7 +2027,7 @@
 
   function drawCoordinateSystem() {
     ctx.save();
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
     ctx.lineWidth = 1;
 
     for (let i = -10; i <= 10; i += 2.5) {
@@ -1212,7 +2037,7 @@
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
     }
 
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
     ctx.lineWidth = 2;
     const zeroX = toCanvasX(0);
     const zeroY = toCanvasY(0);
@@ -1220,8 +2045,8 @@
     ctx.beginPath(); ctx.moveTo(zeroX, 0); ctx.lineTo(zeroX, canvas.height); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(0, zeroY); ctx.lineTo(canvas.width, zeroY); ctx.stroke();
 
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '500 12px Inter, sans-serif';
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '600 12px Inter, sans-serif';
     [-10, -5, 5, 10].forEach(tick => {
       ctx.fillText(tick, toCanvasX(tick) - 8, zeroY + 16);
       ctx.fillText(tick, zeroX + 6, toCanvasY(tick) + 4);
@@ -1246,15 +2071,15 @@
   function drawScene() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    if (currentLevel === 0) {
-      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      grad.addColorStop(0, '#020617');
-      grad.addColorStop(1, '#1e293b');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (currentLevel === 7) {
+      drawDream50x50();
+      return;
+    }
 
-      ctx.fillStyle = '#fef08a';
-      ctx.beginPath(); ctx.arc(680, 70, 30, 0, Math.PI * 2); ctx.fill();
+    if (currentLevel === 0) {
+      drawBackgroundPhotoOrFallback();
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.45)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.fillStyle = '#334155';
       ctx.fillRect(0, 340, canvas.width, 110);
@@ -1266,7 +2091,7 @@
         ctx.fillStyle = '#38bdf8';
         ctx.font = '700 18px Outfit, sans-serif';
         ctx.fillText('KAPITEL 1: DER AUSBRUCH AUS DEM TURM', 280, 190);
-        ctx.fillStyle = '#cbd5e1';
+        ctx.fillStyle = '#e2e8f0';
         ctx.font = '500 14px Inter, sans-serif';
         ctx.fillText('Nur mit Geometrie und Algebra entkommt er den Wachen.', 280, 220);
       } else {
@@ -1275,7 +2100,7 @@
         ctx.fillStyle = '#f59e0b';
         ctx.font = '700 18px Outfit, sans-serif';
         ctx.fillText('KAPITEL 2: DIE FALLE DES SCHMUGGLERS', 220, 160);
-        ctx.fillStyle = '#cbd5e1';
+        ctx.fillStyle = '#e2e8f0';
         ctx.font = '500 14px Inter, sans-serif';
         ctx.fillText('In Level 5 lockt er dich mit A · B · C = X – und entführt dich in Level 6!', 185, 190);
       }
@@ -1283,7 +2108,8 @@
     }
 
     if (currentLevel === 2) {
-      ctx.fillStyle = '#0f172a';
+      drawBackgroundPhotoOrFallback();
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.58)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       drawCoordinateSystem();
 
@@ -1321,14 +2147,9 @@
     }
 
     if (currentLevel === 3) {
-      const skyGradient = ctx.createLinearGradient(0, 0, 0, 300);
-      skyGradient.addColorStop(0, '#38bdf8');
-      skyGradient.addColorStop(1, '#bae6fd');
-      ctx.fillStyle = skyGradient;
+      drawBackgroundPhotoOrFallback();
+      ctx.fillStyle = 'rgba(14, 116, 144, 0.25)';
       ctx.fillRect(0, 0, canvas.width, 300);
-
-      drawCloud(100, 60, 35);
-      drawCloud(600, 80, 40);
 
       const riverLeft = 250;
       const riverRight = 550;
@@ -1382,20 +2203,14 @@
         }
       }
 
-      drawStickman(smX, smY, gameState, '#0f172a');
+      drawStickman(smX, smY, gameState, '#f8fafc');
       return;
     }
 
     if (currentLevel === 4) {
-      const nightGradient = ctx.createLinearGradient(0, 0, 0, 320);
-      nightGradient.addColorStop(0, '#020617');
-      nightGradient.addColorStop(1, '#0f172a');
-      ctx.fillStyle = nightGradient;
+      drawBackgroundPhotoOrFallback();
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.42)';
       ctx.fillRect(0, 0, canvas.width, 320);
-
-      ctx.fillStyle = '#fef08a';
-      ctx.beginPath(); ctx.arc(700, 60, 25, 0, Math.PI * 2); ctx.fill();
-      drawCloud(120, 80, 30);
 
       const darkGrass = ctx.createLinearGradient(0, 320, 0, 450);
       darkGrass.addColorStop(0, '#14532d');
@@ -1441,7 +2256,8 @@
 
       drawPointLabel(laserX, laserY, `P(${targetX} | ?)`);
 
-      let smX = 120, smY = groundY - 37;
+      let smX = 120 + (gameState === 'IDLE' ? charOffsetX : 0);
+      let smY = groundY - 37 - (gameState === 'IDLE' ? charJumpY : 0);
       if (gameState === 'ANIMATING_WIN') {
         smX = 120 + animProgress * 300;
         smY = (groundY - 37) - Math.sin(animProgress * Math.PI) * 90;
@@ -1455,14 +2271,9 @@
     }
 
     if (currentLevel === 5) {
-      const alleyGrad = ctx.createLinearGradient(0, 0, 0, 450);
-      alleyGrad.addColorStop(0, '#020617');
-      alleyGrad.addColorStop(1, '#1e1b4b');
-      ctx.fillStyle = alleyGrad;
+      drawBackgroundPhotoOrFallback();
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.fillStyle = '#fef08a';
-      ctx.beginPath(); ctx.arc(400, 50, 35, 0, Math.PI * 2); ctx.fill();
 
       ctx.fillStyle = '#334155';
       ctx.fillRect(0, 320, canvas.width, 130);
@@ -1482,7 +2293,8 @@
       ctx.fillText(`A = ${currentProblem.A.toLocaleString('de-DE')}`, 275, 258);
       ctx.fillText(`B = ${currentProblem.B_percent}%  |  C = ${currentProblem.C}€`, 275, 278);
 
-      let smX = 190, smY = 283;
+      let smX = 190 + (gameState === 'IDLE' ? charOffsetX : 0);
+      let smY = 283 - (gameState === 'IDLE' ? charJumpY : 0);
       if (gameState === 'ANIMATING_WIN') {
         smY -= Math.abs(Math.sin(animProgress * Math.PI * 4)) * 18;
       } else if (gameState === 'ANIMATING_FAIL') {
@@ -1503,10 +2315,8 @@
     }
 
     if (currentLevel === 6) {
-      const caveGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      caveGrad.addColorStop(0, '#090d16');
-      caveGrad.addColorStop(1, '#1e1b4b');
-      ctx.fillStyle = caveGrad;
+      drawBackgroundPhotoOrFallback();
+      ctx.fillStyle = 'rgba(9, 13, 22, 0.58)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
@@ -1616,8 +2426,8 @@
       ctx.fillStyle = '#cbd5e1';
       ctx.fillText(`α=${currentProblem.alpha}°`, xA + 8, yA - 8);
 
-      let smX = startP.x + startP.w / 2;
-      let smY = startP.y - 37;
+      let smX = startP.x + startP.w / 2 + (gameState === 'IDLE' ? charOffsetX * 0.25 : 0);
+      let smY = startP.y - 37 - (gameState === 'IDLE' ? charJumpY : 0);
 
       if (gameState === 'ANIMATING_WIN') {
         const targetX = endP.x + endP.w / 2;
@@ -1634,15 +2444,9 @@
     }
 
     // --- LEVEL 1 SCENE ---
-    const skyGradient = ctx.createLinearGradient(0, 0, 0, 320);
-    skyGradient.addColorStop(0, '#38bdf8');
-    skyGradient.addColorStop(1, '#bae6fd');
-    ctx.fillStyle = skyGradient;
+    drawBackgroundPhotoOrFallback();
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.24)';
     ctx.fillRect(0, 0, canvas.width, 320);
-
-    drawCloud(100, 70, 40);
-    drawCloud(350, 90, 35);
-    drawCloud(580, 50, 45);
 
     const grassGradient = ctx.createLinearGradient(0, 320, 0, 450);
     grassGradient.addColorStop(0, '#4ade80');
@@ -1689,15 +2493,16 @@
     ctx.beginPath(); ctx.moveTo(poleBottomX, groundY); ctx.lineTo(towerX, groundY); ctx.stroke();
     ctx.restore();
 
-    ctx.font = '600 16px Inter, sans-serif';
-    ctx.fillStyle = '#1e3a8a';
+    ctx.font = '700 16px Inter, sans-serif';
+    ctx.fillStyle = '#93c5fd';
     ctx.fillText(`a = ? m`, towerX + 15, towerY + towerHeightPx / 2);
-    ctx.fillStyle = '#991b1b';
+    ctx.fillStyle = '#fca5a5';
     ctx.fillText(`b = ${currentProblem.b} m (${currentProblem.b} Steine)`, poleBottomX + 40, groundY + 35);
-    ctx.fillStyle = '#713f12';
+    ctx.fillStyle = '#fde68a';
     ctx.fillText(`c = ${currentProblem.c} m`, (poleBottomX + towerX) / 2 - 40, (poleTopY + groundY) / 2 - 15);
 
-    let stickmanX = towerX + 35, stickmanY = towerY - 37;
+    let stickmanX = towerX + 35 + (gameState === 'IDLE' ? charOffsetX : 0);
+    let stickmanY = towerY - 37 - (gameState === 'IDLE' ? charJumpY : 0);
 
     if (gameState === 'ANIMATING_WIN') {
       stickmanY -= Math.abs(Math.sin(animProgress * Math.PI * 4)) * 20;
@@ -1713,16 +2518,7 @@
       }
     }
 
-    drawStickman(stickmanX, stickmanY, gameState, '#0f172a');
-  }
-
-  function drawCloud(x, y, radius) {
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-    ctx.beginPath();
-    ctx.arc(x, y, radius, 0, Math.PI * 2);
-    ctx.arc(x + radius * 0.7, y - radius * 0.2, radius * 0.7, 0, Math.PI * 2);
-    ctx.arc(x + radius * 1.3, y, radius * 0.8, 0, Math.PI * 2);
-    ctx.fill();
+    drawStickman(stickmanX, stickmanY, gameState, '#f8fafc');
   }
 
   function drawStickman(x, y, state, customColor) {
@@ -1731,6 +2527,8 @@
     ctx.strokeStyle = color;
     ctx.lineWidth = 3.5;
     ctx.fillStyle = color;
+
+    const legSwing = (moveLeftHeld || moveRightHeld) ? Math.sin(walkCycle) * 7 : 0;
 
     ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.moveTo(x, y + 8); ctx.lineTo(x, y + 24); ctx.stroke();
@@ -1747,10 +2545,10 @@
       ctx.moveTo(x, y + 24); ctx.lineTo(x - 10, y + 36);
       ctx.moveTo(x, y + 24); ctx.lineTo(x + 10, y + 36);
     } else {
-      ctx.moveTo(x, y + 12); ctx.lineTo(x - 8, y + 20);
-      ctx.moveTo(x, y + 12); ctx.lineTo(x + 8, y + 20);
-      ctx.moveTo(x, y + 24); ctx.lineTo(x - 6, y + 36);
-      ctx.moveTo(x, y + 24); ctx.lineTo(x + 6, y + 36);
+      ctx.moveTo(x, y + 12); ctx.lineTo(x - 8 - legSwing * 0.5, y + 20);
+      ctx.moveTo(x, y + 12); ctx.lineTo(x + 8 + legSwing * 0.5, y + 20);
+      ctx.moveTo(x, y + 24); ctx.lineTo(x - 6 + legSwing, y + 36);
+      ctx.moveTo(x, y + 24); ctx.lineTo(x + 6 - legSwing, y + 36);
     }
     ctx.stroke();
     ctx.restore();
@@ -1975,6 +2773,13 @@
   submitBtn.addEventListener('click', checkAnswer);
   answerInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') checkAnswer();
+  });
+
+  [baseFnInput, transFnInput].forEach(inp => {
+    inp.addEventListener('input', plotDreamFunctions);
+    inp.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') plotDreamFunctions();
+    });
   });
 
   nextBtn.addEventListener('click', () => {
